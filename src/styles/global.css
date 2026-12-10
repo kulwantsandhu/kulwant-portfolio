@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Global styles — design tokens + shared classes (Webflow MAST setup)
+   Fluid values scale linearly from 320px to 1300px viewports:
+   clamp(min, base + slope·vw, max)
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+	/* Colors */
+	--color-black: #161616;
+	--color-dark-gray: #1c1c1c;
+	--color-footer: #0c0c0c;
+	--color-light-gray: #f2f2f2;
+	--color-mid-gray-1: #d9d9d9;
+	--color-mid-gray-2: #6b6b6b;
+	--color-white: #ffffff;
+	--color-lime: #e9fb4b;
+	--color-lime-dark: #d4e83a;
+	--color-error: #e4312b;
+	--color-line-on-light: #1616161f;
+	--color-line-on-dark: #ffffff26;
+	--color-text-muted-on-dark: #ffffffb3;
+
+	/* Theme (switched by .u-mode-dark / .u-bg-lightgray) */
+	--bg: var(--color-white);
+	--text: var(--color-black);
+	--text-muted: var(--color-mid-gray-2);
+	--border: var(--color-line-on-light);
+	--accent: var(--color-lime);
+
+	/* Typography */
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--h1-size: clamp(2.5rem, 1.1939rem + 6.5306vw, 6.5rem);
+	--h2-size: clamp(2rem, 1.102rem + 4.4898vw, 4.75rem);
+	--h3-size: clamp(1.5rem, 1.0102rem + 2.449vw, 3rem);
+	--h4-size: clamp(1.5rem, 1.1735rem + 1.6327vw, 2.5rem);
+	--h5-size: clamp(1.375rem, 1.2526rem + 0.6122vw, 1.75rem);
+	--h6-size: clamp(1.125rem, 1.0842rem + 0.2041vw, 1.25rem);
+
+	--p-xl-size: clamp(1.25rem, 1.1684rem + 0.4082vw, 1.5rem);
+	--p-lg-size: clamp(1.125rem, 1.0842rem + 0.2041vw, 1.25rem);
+	--p-size: 1rem;
+	--p-sm-size: 0.875rem;
+	--p-line-height: 1.625;
+
+	--eyebrow-size: 0.875rem;
+
+	/* Layout */
+	--container-max: 1300px;
+	--container-gutter: 2.5rem;
+	--section-padding: clamp(4rem, 3.3469rem + 3.2653vw, 6rem);
+	--card-padding: clamp(1.5rem, 1.1735rem + 1.6327vw, 2.5rem);
+	--gap-xs: 8px;
+	--gap-sm: 16px;
+	--gap-md: 24px;
+	--gap-lg: 40px;
+
+	/* Components */
+	--radius: 0;
+	--button-padding: 0.875em 1.625em;
+	--button-weight: 700;
+}
+
+/* Responsive tokens (Webflow breakpoints: tablet 991px, mobile landscape 767px) */
+@media (max-width: 991px) {
+	:root {
+		--container-gutter: 2rem;
+	}
+}
+
+@media (max-width: 767px) {
+	:root {
+		--container-gutter: 1.25rem;
+	}
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+* {
+	margin: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	min-height: 100vh;
+	font-family: var(--font-mono);
+	font-size: var(--p-size);
+	line-height: var(--p-line-height);
+	background-color: var(--bg);
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-lime);
+	outline-offset: 2px;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 400;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--h1-size);
+	line-height: 0.95;
+	letter-spacing: -0.05em;
+}
+
+h2 {
+	font-size: var(--h2-size);
+	line-height: 0.98;
+	letter-spacing: -0.04em;
+}
+
+h3 {
+	font-size: var(--h3-size);
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+h4 {
+	font-size: var(--h4-size);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+h5 {
+	font-size: var(--h5-size);
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+h6 {
+	font-size: var(--h6-size);
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.p-xl {
+	font-size: var(--p-xl-size);
+}
+
+.p-lg {
+	font-size: var(--p-lg-size);
+}
+
+.p-sm {
+	font-size: var(--p-sm-size);
+}
+
+.eyebrow {
+	font-size: var(--eyebrow-size);
+	font-weight: 500;
+	line-height: 1.3;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+}
+
+/* ---------- Layout ---------- */
+.section {
+	padding-block: var(--section-padding);
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+.container {
+	width: 100%;
+	max-width: calc(var(--container-max) + var(--container-gutter) * 2);
+	margin-inline: auto;
+	padding-inline: var(--container-gutter);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--gap-xs);
+	padding: var(--button-padding);
+	border: 1px solid var(--accent);
+	border-radius: var(--radius);
+	background-color: var(--accent);
+	color: var(--color-black);
+	font-weight: var(--button-weight);
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease;
+}
+
+.button:hover {
+	background-color: var(--color-lime-dark);
+	border-color: var(--color-lime-dark);
+}
+
+.button.is-secondary {
+	background-color: transparent;
+	border-color: var(--text);
+	color: var(--text);
+}
+
+.button.is-secondary:hover {
+	background-color: var(--text);
+	color: var(--bg);
+}
+
+/* ---------- Section modes ---------- */
+.u-bg-lightgray {
+	--bg: var(--color-light-gray);
+}
+
+.u-mode-dark {
+	--bg: var(--color-black);
+	--text: var(--color-white);
+	--text-muted: var(--color-text-muted-on-dark);
+	--border: var(--color-line-on-dark);
+}
