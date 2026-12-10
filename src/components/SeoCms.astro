@@ -1,0 +1,103 @@
+---
+// /seo: "CMS SEO": the problem on the left, an example collection on the right.
+import SplitLayout from './SplitLayout.astro';
+
+interface Field {
+	name: string;
+	text: string;
+}
+
+const fields: Field[] = [
+	{ name: 'SEO title', text: 'falls back to the post name if left empty.' },
+	{
+		name: 'Meta description',
+		text: 'with help text: one or two sentences, about 150 characters.',
+	},
+	{ name: 'Share image', text: 'used for Open Graph, separate from the thumbnail.' },
+	{
+		name: 'Main image alt text',
+		text: 'required, so the image field never goes out without it.',
+	},
+	{
+		name: 'Schema',
+		text: 'article structured data built from the post fields in the template.',
+	},
+];
+---
+
+<section class="section u-bg-lightgray">
+	<div class="container">
+		<SplitLayout>
+			<div slot="left">
+				<p class="eyebrow cms_eyebrow">CMS SEO</p>
+				<h2 class="h2 cms_title">Where most Webflow sites go wrong.</h2>
+				<p class="p-lg cms_lead">
+					A blog with 200 posts and one shared meta description. Images with the
+					file name as alt text. OG images that show the logo on every post. It
+					happens because the CMS was never set up for SEO.
+				</p>
+				<p class="p-sm">
+					So every collection I build has its SEO fields from day one, with help
+					text that tells editors what to write and how long it should be.
+				</p>
+			</div>
+
+			<div slot="right" class="card cms_card">
+				<div class="card-body">
+					<p class="eyebrow cms_card-eyebrow">Example: Blog posts collection</p>
+					<h3 class="h5 cms_card-title">Fields I add for SEO</h3>
+					<ul class="cms_fields" role="list">
+						{
+							fields.map((field) => (
+								<li class="p-sm">
+									<strong>{field.name}</strong>, {field.text}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+		</SplitLayout>
+	</div>
+</section>
+
+<style>
+	.cms_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.cms_title {
+		margin-bottom: 0.2em;
+	}
+
+	.cms_lead {
+		margin-bottom: 20px;
+		color: var(--color-mid-gray-2);
+	}
+
+	.cms_card {
+		background-color: var(--color-white);
+	}
+
+	.cms_card-eyebrow {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.cms_card-title {
+		margin: 0 0 14px;
+	}
+
+	/* 14px between lines, none after the last */
+	.cms_fields {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 0;
+		list-style: none;
+	}
+
+	strong {
+		font-weight: 700;
+	}
+</style>

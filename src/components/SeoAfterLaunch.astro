@@ -1,0 +1,73 @@
+---
+// /seo: "After launch": what I monitor, plus a card linking to /site-speed.
+import SplitLayout from './SplitLayout.astro';
+
+const checks: string[] = [
+	'Search Console coverage, to catch pages that are not indexed and why.',
+	'The Core Web Vitals report, because speed problems show up there first.',
+	'Redirects and 404s, so no old link ends on an error page.',
+	'New CMS items, to check editors are filling in the SEO fields.',
+];
+---
+
+<section class="section">
+	<div class="container">
+		<SplitLayout left="50%" right="41.67%">
+			<div slot="left">
+				<p class="eyebrow after_eyebrow">After launch</p>
+				<h2 class="h2 after_title">What I keep an eye on.</h2>
+				<ul class="after_list" role="list">
+					{checks.map((check) => <li class="p-sm">{check}</li>)}
+				</ul>
+			</div>
+
+			<div slot="right" class="card">
+				<div class="card-body">
+					<p class="eyebrow after_card-eyebrow">Speed is part of SEO</p>
+					<h3 class="h4 after_card-title">A slow page ranks lower and loses visitors.</h3>
+					<p class="p-sm after_card-text">
+						Compressed media, lazy loading and deferred scripts are part of every
+						build I do.
+					</p>
+					<a href="/site-speed" class="button is-secondary after_button">
+						See how I work on speed
+					</a>
+				</div>
+			</div>
+		</SplitLayout>
+	</div>
+</section>
+
+<style>
+	.after_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.after_title {
+		margin-bottom: var(--gap-md);
+	}
+
+	.after_list {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.after_card-eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.after_card-title {
+		margin: 0 0 16px;
+	}
+
+	.after_card-text {
+		margin-bottom: 14px;
+	}
+
+	.after_button {
+		margin-top: auto;
+	}
+</style>

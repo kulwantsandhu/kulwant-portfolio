@@ -1,0 +1,45 @@
+---
+// /seo: "Before launch": six pre-launch checks.
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const checks = [
+	{
+		title: 'Staging is not indexed',
+		text: 'The webflow.io subdomain is hidden from search, so Google never finds the unfinished site first.',
+	},
+	{
+		title: 'Canonical URL is set',
+		text: 'One version of every page: with or without www, never both.',
+	},
+	{
+		title: 'Every page has a title and description',
+		text: 'I go through the page list and every CMS template, not only the home page.',
+	},
+	{
+		title: 'Alt text on every image',
+		text: 'Decorative images marked as decorative, and everything else described properly.',
+	},
+	{
+		title: 'Schema passes the test',
+		text: "Tested in Google's Rich Results Test before launch, not after.",
+	},
+	{
+		title: 'Forms and thank-you pages',
+		text: 'Thank-you and utility pages are excluded from the sitemap.',
+	},
+];
+
+// Number eyebrows "01" … "06" from the order
+const items: CardGridItem[] = checks.map((check, index) => ({
+	...check,
+	eyebrow: String(index + 1).padStart(2, '0'),
+}));
+---
+
+<section class="section">
+	<div class="container">
+		<SectionHeading eyebrow="Before launch" title="My pre-launch SEO check." />
+		<CardGrid items={items} />
+	</div>
+</section>

@@ -1,0 +1,73 @@
+---
+// /seo: "Moving to Webflow": sticky intro, five migration steps.
+import SplitLayout from './SplitLayout.astro';
+
+const steps: string[] = [
+	'List every URL on the old site, including old blog posts and campaign pages.',
+	'Match each old URL to its new page, or to the closest page if it no longer exists.',
+	'Add the 301 redirects in Webflow before the domain switches over.',
+	'Keep the titles and descriptions of pages that already rank well.',
+	'Submit the new sitemap and watch Search Console for errors in the first weeks.',
+];
+---
+
+<section class="section u-bg-lightgray">
+	<div class="container">
+		<SplitLayout sticky>
+			<div slot="left">
+				<p class="eyebrow migration_eyebrow">Moving to Webflow</p>
+				<h2 class="h2 migration_title">Keep the rankings you already have.</h2>
+				<p class="p-lg migration_lead">
+					A new site should not start from zero. When a site moves to Webflow, this
+					is how I make sure search engines follow it.
+				</p>
+			</div>
+
+			<ol slot="right" class="migration_steps" role="list">
+				{
+					steps.map((step, index) => (
+						<li class="card migration_card">
+							<div class="card-body">
+								<p class="eyebrow migration_number">
+									Step {String(index + 1).padStart(2, '0')}
+								</p>
+								<p class="p-sm">{step}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</SplitLayout>
+	</div>
+</section>
+
+<style>
+	.migration_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.migration_title {
+		margin-bottom: 0.2em;
+	}
+
+	.migration_lead {
+		color: var(--color-mid-gray-2);
+	}
+
+	.migration_steps {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-sm);
+		padding: 0;
+		list-style: none;
+	}
+
+	.migration_card {
+		background-color: var(--color-white);
+	}
+
+	.migration_number {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+</style>

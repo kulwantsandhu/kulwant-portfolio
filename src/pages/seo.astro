@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SeoAreas from '../components/SeoAreas.astro';
+import SeoCms from '../components/SeoCms.astro';
+import SeoChecklist from '../components/SeoChecklist.astro';
+import SeoMigration from '../components/SeoMigration.astro';
+import SeoAfterLaunch from '../components/SeoAfterLaunch.astro';
+import SeoMistakes from '../components/SeoMistakes.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+
+<Layout
+	title="Webflow SEO setup | Kulwant Singh"
+	description="Meta data, Open Graph, favicons, schema, headings, alt text, sitemap and redirects, set up in the build before a Webflow site goes live."
+>
+	<PageHero
+		eyebrow="SEO"
+		title="SEO that starts in the build."
+		lead="Most SEO problems on Webflow sites are build problems. A CMS with no SEO fields, three H1s on one page, a staging site Google found first, old URLs that now go nowhere. I set this up while I build, so nobody has to fix it after launch."
+		primary={{ label: 'Talk to me', href: '/hire-me' }}
+		secondary={{ label: 'See my process', href: '/process' }}
+	/>
+	<SeoAreas />
+	<SeoCms />
+	<SeoChecklist />
+	<SeoMigration />
+	<SeoAfterLaunch />
+	<SeoMistakes />
+	<CtaSection
+		heading="Launching or moving a site soon?"
+		primary={{ label: 'Hire me', href: '/hire-me' }}
+		secondary={{ label: 'Book a call', href: '/hire-me#hire-book' }}
+	/>
+</Layout>

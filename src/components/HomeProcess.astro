@@ -1,5 +1,6 @@
 ---
 // "How I work": sticky intro on the left, five phase cards on the right.
+import SplitLayout from './SplitLayout.astro';
 
 interface Phase {
 	title: string;
@@ -31,50 +32,39 @@ const phases: Phase[] = [
 ---
 
 <section class="section process">
-	<div class="container process_layout">
-		<div class="process_intro u-sticky-desktop">
-			<p class="eyebrow process_eyebrow">How I work</p>
-			<h2 class="h2 process_title">The same order on every project.</h2>
-			<p class="p-lg process_text">
-				Most problems on a Webflow site come from skipping a step early on. So I
-				do not skip them.
-			</p>
-			<a href="/process" class="button is-secondary">Read the full process</a>
-		</div>
+	<div class="container">
+		<SplitLayout sticky>
+			<div slot="left">
+				<p class="eyebrow process_eyebrow">How I work</p>
+				<h2 class="h2 process_title">The same order on every project.</h2>
+				<p class="p-lg process_text">
+					Most problems on a Webflow site come from skipping a step early on. So I
+					do not skip them.
+				</p>
+				<a href="/process" class="button is-secondary">Read the full process</a>
+			</div>
 
-		<ol class="process_list" role="list">
-			{
-				phases.map((phase, index) => (
-					<li class="card">
-						<div class="card-body">
-							<p class="eyebrow process_phase">
-								Phase {String(index + 1).padStart(2, '0')}
-							</p>
-							<h3 class="h5 process_card-title">{phase.title}</h3>
-							<p class="p-sm">{phase.text}</p>
-						</div>
-					</li>
-				))
-			}
-		</ol>
+			<ol slot="right" class="process_list" role="list">
+				{
+					phases.map((phase, index) => (
+						<li class="card">
+							<div class="card-body">
+								<p class="eyebrow process_phase">
+									Phase {String(index + 1).padStart(2, '0')}
+								</p>
+								<h3 class="h5 process_card-title">{phase.title}</h3>
+								<p class="p-sm">{phase.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</SplitLayout>
 	</div>
 </section>
 
 <style>
-	/* 41.67% (5/12) left, 50% (6/12) right, one empty 1/12 column between */
-	.process_layout {
-		display: flex;
-		justify-content: space-between;
-		/* Needed for sticky: a stretched column would be as tall as the row
-		   and have no room to stick */
-		align-items: flex-start;
-	}
-
-	/* Sticky on desktop via .u-sticky-desktop (global.css) */
-	.process_intro {
-		width: 41.67%;
-	}
-
+	/* Columns (41.67% sticky / 50%) come from SplitLayout */
 	.process_eyebrow {
 		margin-bottom: 1.5em;
 	}
@@ -89,7 +79,6 @@ const phases: Phase[] = [
 	}
 
 	.process_list {
-		width: 50%;
 		display: flex;
 		flex-direction: column;
 		gap: var(--gap-sm);
@@ -104,20 +93,5 @@ const phases: Phase[] = [
 
 	.process_card-title {
 		margin: 0 0 14px;
-	}
-
-	@media (max-width: 991px) {
-		.process_layout {
-			flex-direction: column;
-		}
-
-		.process_intro {
-			width: 100%;
-			margin-bottom: 48px;
-		}
-
-		.process_list {
-			width: 100%;
-		}
 	}
 </style>

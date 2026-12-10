@@ -1,0 +1,63 @@
+---
+// Two columns on a 12-column rhythm, pushed apart so the leftover space
+// becomes an empty "offset" column between them. Stacks at ≤991px.
+//
+// Usage:
+//   <SplitLayout sticky>
+//     <div slot="left">…</div>
+//     <ol slot="right">…</ol>
+//   </SplitLayout>
+//
+// Common widths: 41.67% / 50% (5 + 6 of 12), 33.33% / 58.33% (4 + 7),
+// 50% / 41.67% (6 + 5).
+
+interface Props {
+	left?: string;
+	right?: string;
+	/** Left column sticks below the header on desktop */
+	sticky?: boolean;
+}
+
+const { left = '41.67%', right = '50%', sticky = false } = Astro.props;
+---
+
+<div class="split" style={`--split-left: ${left}; --split-right: ${right};`}>
+	<div class:list={['split_left', { 'u-sticky-desktop': sticky }]}>
+		<slot name="left" />
+	</div>
+	<div class="split_right">
+		<slot name="right" />
+	</div>
+</div>
+
+<style>
+	.split {
+		display: flex;
+		justify-content: space-between;
+		/* Columns keep their own height, which is what lets the left one stick */
+		align-items: flex-start;
+	}
+
+	.split_left {
+		width: var(--split-left);
+	}
+
+	.split_right {
+		width: var(--split-right);
+	}
+
+	@media (max-width: 991px) {
+		.split {
+			flex-direction: column;
+		}
+
+		.split_left,
+		.split_right {
+			width: 100%;
+		}
+
+		.split_left {
+			margin-bottom: 48px;
+		}
+	}
+</style>

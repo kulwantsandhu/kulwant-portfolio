@@ -1,5 +1,6 @@
 ---
 // /site-speed: "Core Web Vitals" (sticky intro + three metric cards)
+import SplitLayout from './SplitLayout.astro';
 
 interface Vital {
 	title: string;
@@ -27,53 +28,45 @@ const vitals: Vital[] = [
 ---
 
 <section id="speed-check" class="section">
-	<div class="container vitals_layout">
-		<div class="vitals_intro u-sticky-desktop">
-			<p class="eyebrow vitals_eyebrow">Core Web Vitals</p>
-			<h2 class="h2 vitals_title">The three numbers Google looks at.</h2>
-			<p class="p-lg vitals_text">
-				You can check your own site for free. Open PageSpeed Insights, paste your
-				URL and look at the mobile result first. The field data at the top shows
-				what real visitors experience.
-			</p>
-			<a
-				href="https://pagespeed.web.dev/"
-				class="button is-secondary"
-				target="_blank"
-				rel="noopener"
-			>
-				Open PageSpeed Insights
-			</a>
-		</div>
+	<div class="container">
+		<SplitLayout sticky>
+			<div slot="left">
+				<p class="eyebrow vitals_eyebrow">Core Web Vitals</p>
+				<h2 class="h2 vitals_title">The three numbers Google looks at.</h2>
+				<p class="p-lg vitals_text">
+					You can check your own site for free. Open PageSpeed Insights, paste your
+					URL and look at the mobile result first. The field data at the top shows
+					what real visitors experience.
+				</p>
+				<a
+					href="https://pagespeed.web.dev/"
+					class="button is-secondary"
+					target="_blank"
+					rel="noopener"
+				>
+					Open PageSpeed Insights
+				</a>
+			</div>
 
-		<ul class="vitals_list" role="list">
-			{
-				vitals.map((vital) => (
-					<li class="card">
-						<div class="card-body">
-							<h3 class="h5 vitals_card-title">{vital.title}</h3>
-							<p class="p-sm vitals_card-text">{vital.text}</p>
-							<p class="eyebrow">{vital.target}</p>
-						</div>
-					</li>
-				))
-			}
-		</ul>
+			<ul slot="right" class="vitals_list" role="list">
+				{
+					vitals.map((vital) => (
+						<li class="card">
+							<div class="card-body">
+								<h3 class="h5 vitals_card-title">{vital.title}</h3>
+								<p class="p-sm vitals_card-text">{vital.text}</p>
+								<p class="eyebrow">{vital.target}</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</SplitLayout>
 	</div>
 </section>
 
 <style>
-	/* Same layout as HomeProcess: 41.67% sticky left, 50% right */
-	.vitals_layout {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-	}
-
-	.vitals_intro {
-		width: 41.67%;
-	}
-
+	/* Columns (41.67% sticky / 50%) come from SplitLayout */
 	.vitals_eyebrow {
 		margin-bottom: 1.5em;
 	}
@@ -88,7 +81,6 @@ const vitals: Vital[] = [
 	}
 
 	.vitals_list {
-		width: 50%;
 		display: flex;
 		flex-direction: column;
 		gap: var(--gap-sm);
@@ -102,20 +94,5 @@ const vitals: Vital[] = [
 
 	.vitals_card-text {
 		margin-bottom: 14px;
-	}
-
-	@media (max-width: 991px) {
-		.vitals_layout {
-			flex-direction: column;
-		}
-
-		.vitals_intro {
-			width: 100%;
-			margin-bottom: 48px;
-		}
-
-		.vitals_list {
-			width: 100%;
-		}
 	}
 </style>

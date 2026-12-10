@@ -1,0 +1,34 @@
+---
+// /seo: "Common mistakes I fix"
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const mistakes: CardGridItem[] = [
+	{
+		title: 'Three H1s on the home page',
+		text: 'Usually from a hero, a slider and a section title all set as H1. I keep one and fix the rest.',
+	},
+	{
+		title: 'Every CMS item shares one description',
+		text: 'The template had no SEO fields bound. I add the fields and bind them.',
+	},
+	{
+		title: 'The staging site is indexed',
+		text: 'Google finds the webflow.io version first. I switch off indexing and set the canonical.',
+	},
+	{
+		title: 'Old links go to a 404',
+		text: 'After a redesign, nobody added redirects. I map the old URLs and add 301s.',
+	},
+];
+---
+
+<section class="section u-bg-lightgray">
+	<div class="container">
+		<SectionHeading
+			eyebrow="Common mistakes I fix"
+			title="If your site has one of these, it is costing you traffic."
+		/>
+		<CardGrid items={mistakes} columns={2} tabletColumns={2} white />
+	</div>
+</section>
