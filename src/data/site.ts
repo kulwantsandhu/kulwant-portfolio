@@ -20,3 +20,14 @@ export const hireMeLink: NavLink = { label: 'Hire me', href: '/hire-me' };
 
 // Every page: mobile menu + footer "Pages" column
 export const pageLinks: NavLink[] = [...navLinks, hireMeLink];
+
+/**
+ * Clean page path, Webflow style: "/process", never "/process/" or
+ * "/process.html"; the home page is "/". With build.format "file" Astro
+ * reports paths like "/process.html" and "/index", so those are removed too.
+ */
+export const cleanPath = (pathname: string) =>
+	pathname
+		.replace(/\.html$/, '')
+		.replace(/\/index$/, '')
+		.replace(/\/+$/, '') || '/';

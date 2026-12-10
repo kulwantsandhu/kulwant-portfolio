@@ -9,6 +9,11 @@ export default defineConfig({
 	// Used for canonical URLs, Open Graph, schema and the sitemap.
 	site: 'https://kulwant-portfolio.netlify.app',
 
+	// Match the Webflow URLs: /process, not /process/.
+	// "file" builds dist/process.html, which Netlify serves at /process with no redirect.
+	trailingSlash: 'never',
+	build: { format: 'file' },
+
 	integrations: [
 		sitemap({
 			// Keep the 404 page out of the sitemap

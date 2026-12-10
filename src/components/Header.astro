@@ -1,8 +1,8 @@
 ---
-import { EMAIL, hireMeLink, navLinks, pageLinks } from '../data/site';
+import { EMAIL, cleanPath, hireMeLink, navLinks, pageLinks } from '../data/site';
 
-// "/seo/" and "/seo" should both count as the SEO page
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// "/seo", "/seo/" and "/seo.html" all count as the SEO page
+const currentPath = cleanPath(Astro.url.pathname);
 const isCurrent = (href: string) => currentPath === href;
 ---
 
