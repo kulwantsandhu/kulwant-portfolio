@@ -61,15 +61,17 @@ const isCurrent = (href: string) => currentPath === href;
 </header>
 
 <!-- Sibling of <header> so its z-index (99) sits just under the bar (100) -->
-<div id="mobile-menu" class="menu u-mode-dark" data-menu>
-	<nav class="container menu_inner" aria-label="Mobile">
+<!-- tabindex="-1": the script can focus the panel itself when it opens, so
+     no focus ring appears on a mouse/tap open; keyboard users Tab into the links -->
+<div id="mobile-menu" class="menu u-mode-dark" tabindex="-1" data-menu>
+	<nav class="menu_inner" aria-label="Mobile">
 		<ul class="menu_list" role="list">
 			{
 				pageLinks.map((link) => (
 					<li>
 						<a
 							href={link.href}
-							class="menu_link"
+							class="menu_link u-link-underline"
 							aria-current={isCurrent(link.href) ? 'page' : undefined}
 						>
 							{link.label}
@@ -194,10 +196,13 @@ const isCurrent = (href: string) => currentPath === href;
 	/* ---------- Mobile menu panel ---------- */
 	.menu {
 		display: none;
+		flex-direction: column;
 		position: fixed;
 		inset: 0;
 		z-index: 99;
-		padding-top: var(--header-height);
+		/* Top: at least the section padding, and always enough to clear the
+		   88px header bar that sits on top of the panel */
+		padding: max(var(--section-padding), calc(var(--header-height) + 24px)) 24px 24px;
 		overflow-y: auto;
 		background-color: var(--bg);
 		color: var(--text);
@@ -210,6 +215,11 @@ const isCurrent = (href: string) => currentPath === href;
 			visibility 0s linear 0.5s;
 	}
 
+	/* The panel only takes focus from the script; never show a ring on it */
+	.menu:focus {
+		outline: none;
+	}
+
 	.menu.is-open {
 		transform: translateY(0);
 		visibility: visible;
@@ -218,26 +228,32 @@ const isCurrent = (href: string) => currentPath === href;
 			visibility 0s;
 	}
 
+	/* Vertically centred. margin-block: auto centres like justify-content:
+	   center, but if the links are taller than a short screen it starts at
+	   the top and scrolls instead of being cut off above. */
 	.menu_inner {
-		padding-block: var(--gap-lg);
+		margin-block: auto;
 	}
 
 	.menu_list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gap-xs);
+		align-items: flex-start;
+		gap: 4px;
 		padding: 0;
 		list-style: none;
 	}
 
+	/* Underline + its transition come from .u-link-underline (global.css);
+	   no transition here, or it would replace the underline's one */
 	.menu_link {
+		display: inline-block;
+		padding: 4px 0;
 		font-size: var(--h1-size);
 		line-height: 1;
 		letter-spacing: -0.05em;
 		text-transform: lowercase;
 		color: var(--text);
-		text-decoration: none;
-		transition: color 0.25s ease;
 	}
 
 	.menu_link:hover,
@@ -247,8 +263,8 @@ const isCurrent = (href: string) => currentPath === href;
 
 	.menu_email {
 		display: block;
-		margin-top: var(--gap-lg);
-		padding-top: var(--gap-md);
+		margin-top: 24px;
+		padding-top: 16px;
 		border-top: 1px solid var(--border);
 		color: var(--accent);
 		text-decoration: none;
@@ -272,7 +288,7 @@ const isCurrent = (href: string) => currentPath === href;
 		}
 
 		.menu {
-			display: block;
+			display: flex;
 		}
 	}
 
@@ -295,12 +311,12 @@ const isCurrent = (href: string) => currentPath === href;
 	const menu = document.querySelector<HTMLElement>('[data-menu]');
 
 	if (button && menu) {
-		const firstLink = menu.querySelector<HTMLAnchorElement>('a');
-
 		const isOpen = () => button.getAttribute('aria-expanded') === 'true';
 
-		// moveFocus: on open, focus the first menu link; on close, return
-		// focus to the Menu button (skipped when the button is hidden on desktop)
+		// moveFocus: on open, focus the panel itself (tabindex="-1", no ring),
+		// so a mouse/tap open shows no focus ring and keyboard users Tab into
+		// the links. On close, return focus to the Menu button (skipped when
+		// the button is hidden on desktop).
 		const setOpen = (open: boolean, moveFocus = true) => {
 			button.setAttribute('aria-expanded', String(open));
 			button.textContent = open ? 'Close' : 'Menu';
@@ -310,8 +326,8 @@ const isCurrent = (href: string) => currentPath === href;
 
 			if (!moveFocus) return;
 			// The panel becomes visible at once (visibility has no delay when
-			// opening), so its links can take focus straight away
-			if (open) firstLink?.focus();
+			// opening), so it can take focus straight away
+			if (open) menu.focus({ preventScroll: true });
 			else button.focus();
 		};
 

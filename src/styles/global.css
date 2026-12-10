@@ -32,7 +32,9 @@
 	--accent: var(--color-lime);
 
 	/* Typography */
-	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	/* --font-plex-mono comes from the Fonts API (<Font /> in Layout.astro):
+	   IBM Plex Mono, then a size-matched fallback, then monospace */
+	--font-mono: var(--font-plex-mono);
 
 	--h1-hero-size: clamp(2.25rem, 1.7602rem + 2.449vw, 3.75rem);
 	--h1-size: clamp(2.5rem, 1.1939rem + 6.5306vw, 6.5rem);

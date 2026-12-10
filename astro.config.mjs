@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
 
@@ -13,6 +13,22 @@ export default defineConfig({
 	// "file" builds dist/process.html, which Netlify serves at /process with no redirect.
 	trailingSlash: 'never',
 	build: { format: 'file' },
+
+	// Built-in Fonts API: downloads IBM Plex Mono from Fontsource at build
+	// time, self-hosts it, and generates a size-matched fallback font so
+	// text doesn't jump when the real font arrives.
+	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: 'IBM Plex Mono',
+			cssVariable: '--font-plex-mono',
+			weights: [400, 500, 700],
+			styles: ['normal'],
+			subsets: ['latin'],
+			// The last generic family is what the optimized fallback is built from
+			fallbacks: ['monospace'],
+		},
+	],
 
 	integrations: [
 		sitemap({

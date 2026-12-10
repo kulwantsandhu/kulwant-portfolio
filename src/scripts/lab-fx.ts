@@ -42,7 +42,9 @@ let K = '';
 let CARD = ''; // --color-gray-850
 let BLOCK = ''; // --color-gray-750
 
-const FONT = '"IBM Plex Mono", ui-monospace, monospace';
+// Font stack from the Fonts API variable (read at init). The real family
+// name has a hash, e.g. "IBM Plex Mono-fe99…", so it can't be typed here.
+let FONT = 'monospace';
 
 function readColors() {
 	const css = getComputedStyle(document.documentElement);
@@ -53,6 +55,7 @@ function readColors() {
 	K = v('--color-black');
 	CARD = v('--color-gray-850');
 	BLOCK = v('--color-gray-750');
+	FONT = v('--font-plex-mono') || FONT;
 }
 
 /* ==========================================================================
@@ -291,6 +294,9 @@ function startMode() {
  * and a single loop draws them all.
  */
 export async function initLabCanvases(root: ParentNode = document) {
+	// Read colours and the font stack first: fonts.load needs the real family name
+	if (!L) readColors();
+
 	// Canvas text needs the web font loaded first, or the first frames
 	// (and the particle "HELLO" mask) are drawn in a fallback font
 	await Promise.all([
@@ -298,8 +304,6 @@ export async function initLabCanvases(root: ParentNode = document) {
 		document.fonts.load(`700 16px ${FONT}`),
 	]);
 	await document.fonts.ready;
-
-	if (!L) readColors();
 
 	root.querySelectorAll<HTMLCanvasElement>('canvas[data-lb-fx]').forEach((canvas) => {
 		if (initialized.has(canvas)) return;
