@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SpeedWhy from '../components/SpeedWhy.astro';
+import SpeedCauses from '../components/SpeedCauses.astro';
+import SpeedVitals from '../components/SpeedVitals.astro';
+import SpeedAi from '../components/SpeedAi.astro';
+import SpeedSteps from '../components/SpeedSteps.astro';
+import SpeedHelp from '../components/SpeedHelp.astro';
+import SpeedFaq from '../components/SpeedFaq.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+
+<Layout
+	title="Webflow site speed | Kulwant Singh"
+	description="I find what slows a Webflow site down and fix it page by page: compressed media, deferred scripts, clean builds and better Core Web Vitals."
+>
+	<PageHero
+		eyebrow="Site speed"
+		title="A fast site is part of the design."
+		lead="Visitors do not wait for a slow page, and Google notices when they leave. I build Webflow sites to be fast from the start, and I fix sites that have become slow over time, without losing the design or the animations."
+		primary={{ label: 'Get help with speed', href: '#speed-help' }}
+		secondary={{ label: 'Check your site', href: '#speed-check' }}
+	/>
+	<SpeedWhy />
+	<SpeedCauses />
+	<SpeedVitals />
+	<SpeedAi />
+	<SpeedSteps />
+	<SpeedHelp />
+	<SpeedFaq />
+	<CtaSection
+		heading="Is your Webflow site slower than it should be?"
+		primary={{ label: 'Get in touch', href: '/hire-me' }}
+		secondary={{ label: 'See my SEO setup', href: '/seo' }}
+	/>
+</Layout>

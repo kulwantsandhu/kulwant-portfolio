@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProcessHero from '../components/ProcessHero.astro';
+import PageHero from '../components/PageHero.astro';
 import ProcessGlance from '../components/ProcessGlance.astro';
 import ProcessPhase from '../components/ProcessPhase.astro';
 import ProcessRules from '../components/ProcessRules.astro';
@@ -12,7 +12,13 @@ import { phases } from '../data/process';
 	title="How I build and launch Webflow sites | Kulwant Singh"
 	description="The order I build every Webflow site in: design check, MAST style guide, CMS, components, SEO, performance, QA and launch."
 >
-	<ProcessHero />
+	<PageHero
+		eyebrow="Process"
+		title="How I build and launch a Webflow site."
+		lead="Five phases, always in the same order. Each step makes the next one faster, and nothing important is left for launch day."
+		primary={{ label: 'Hire me', href: '/hire-me' }}
+		secondary={{ label: 'Book a call', href: '/hire-me#hire-book' }}
+	/>
 	<ProcessGlance />
 	{phases.map((phase) => <ProcessPhase phase={phase} />)}
 	<ProcessRules />

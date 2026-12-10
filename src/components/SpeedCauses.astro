@@ -1,0 +1,43 @@
+---
+// /site-speed: "Why Webflow sites get slow"
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const causes: CardGridItem[] = [
+	{
+		title: 'Huge images',
+		text: 'A 4 MB photo uploaded for a card that shows it at 400 pixels wide. Multiply that by a CMS list and the page gets heavy fast.',
+	},
+	{
+		title: 'Too many scripts',
+		text: 'Chat widgets, trackers, heatmaps and old embeds, all loading before the page is ready.',
+	},
+	{
+		title: 'Heavy animation setup',
+		text: 'Big Lottie files, autoplay videos in the hero, or interactions that run on every scroll event.',
+	},
+	{
+		title: 'Fonts loaded the long way',
+		text: 'Several font families and weights, some never used, blocking text from showing.',
+	},
+	{
+		title: 'Layout that jumps',
+		text: 'Images and embeds without a set size, so the page shifts while it loads.',
+	},
+	{
+		title: 'Unused CSS and classes',
+		text: 'Years of edits leave styles nobody uses, and the stylesheet keeps growing.',
+	},
+];
+---
+
+<section class="section u-bg-lightgray">
+	<div class="container">
+		<SectionHeading
+			eyebrow="Why Webflow sites get slow"
+			title="Webflow is fast. What we add to it is not always."
+			lead="Most slow Webflow sites I see have the same few problems. None of them are hard to fix once you know where to look."
+		/>
+		<CardGrid items={causes} white />
+	</div>
+</section>

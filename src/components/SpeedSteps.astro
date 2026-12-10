@@ -1,0 +1,45 @@
+---
+// /site-speed: "How a speed project works"
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const steps = [
+	{
+		title: 'Measure',
+		text: 'I test every page type on mobile and desktop and write down the starting numbers.',
+	},
+	{
+		title: 'Find the causes',
+		text: 'Warnings are grouped into root causes, like one oversized image used across many pages.',
+	},
+	{
+		title: 'Plan the fixes',
+		text: 'Each fix is ranked by impact and effort, so the biggest wins come first.',
+	},
+	{
+		title: 'Fix in Webflow',
+		text: 'Images, scripts, fonts, embeds and interactions, fixed by hand without changing how the site looks.',
+	},
+	{
+		title: 'Test again',
+		text: 'Every page is tested again and compared with the starting numbers.',
+	},
+	{
+		title: 'Hand over',
+		text: 'A short report and a Loom video, so your team knows what changed and how to keep it fast.',
+	},
+];
+
+// Add "Step 01", "Step 02", … from the order
+const items: CardGridItem[] = steps.map((step, index) => ({
+	...step,
+	eyebrow: `Step ${String(index + 1).padStart(2, '0')}`,
+}));
+---
+
+<section class="section">
+	<div class="container">
+		<SectionHeading eyebrow="How a speed project works" title="From first test to fixed site." />
+		<CardGrid items={items} />
+	</div>
+</section>

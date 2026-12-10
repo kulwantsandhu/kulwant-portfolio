@@ -1,12 +1,9 @@
 ---
 // "Why this order": three rules behind the process.
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
 
-interface Rule {
-	title: string;
-	text: string;
-}
-
-const rules: Rule[] = [
+const rules: CardGridItem[] = [
 	{
 		title: 'Components before pages',
 		text: 'When the header, footer and cards exist first, pages are put together, not rebuilt. Components made late mean doing the same work twice.',
@@ -22,57 +19,9 @@ const rules: Rule[] = [
 ];
 ---
 
-<section class="section rules">
+<section class="section">
 	<div class="container">
-		<div class="rules_heading">
-			<p class="eyebrow rules_eyebrow">Why this order</p>
-			<h2 class="h2">Three rules that save the most time.</h2>
-		</div>
-
-		<ul class="rules_grid" role="list">
-			{
-				rules.map((rule) => (
-					<li class="card">
-						<div class="card-body">
-							<h3 class="h5 rules_title">{rule.title}</h3>
-							<p class="p-sm">{rule.text}</p>
-						</div>
-					</li>
-				))
-			}
-		</ul>
+		<SectionHeading eyebrow="Why this order" title="Three rules that save the most time." />
+		<CardGrid items={rules} tabletColumns={1} />
 	</div>
 </section>
-
-<style>
-	.rules_heading {
-		max-width: 66.67%;
-		margin-bottom: 48px;
-	}
-
-	.rules_eyebrow {
-		margin-bottom: 1.5em;
-	}
-
-	.rules_grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 32px var(--gap-lg);
-		padding: 0;
-		list-style: none;
-	}
-
-	.rules_title {
-		margin: 0 0 14px;
-	}
-
-	@media (max-width: 991px) {
-		.rules_heading {
-			max-width: none;
-		}
-
-		.rules_grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>

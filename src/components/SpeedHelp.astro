@@ -1,0 +1,100 @@
+---
+// /site-speed: "How I can help" (three offers, each with a button)
+import SectionHeading from './SectionHeading.astro';
+
+interface Offer {
+	label: string;
+	title: string;
+	text: string;
+	button: string;
+	href: string;
+	primary?: boolean;
+}
+
+const offers: Offer[] = [
+	{
+		label: 'Audit',
+		title: 'Speed audit',
+		text: 'A clear report of what slows your site down and what to fix first. Useful if your own team will do the work.',
+		button: 'Ask for an audit',
+		href: '/hire-me',
+	},
+	{
+		label: 'Fix',
+		title: 'Audit and fixes',
+		text: 'I find the problems and fix them in your Webflow project, then show you the before and after.',
+		button: 'Fix my site',
+		href: '/hire-me',
+		primary: true,
+	},
+	{
+		label: 'Build',
+		title: 'Fast from the start',
+		text: 'For new builds and redesigns, speed is part of every phase, not a task at the end.',
+		button: 'Start a project',
+		href: '/hire-me',
+	},
+];
+---
+
+<section id="speed-help" class="section u-bg-lightgray">
+	<div class="container">
+		<SectionHeading eyebrow="How I can help" title="Three ways to work on speed." />
+
+		<ul class="help_grid" role="list">
+			{
+				offers.map((offer) => (
+					<li class="card help_card">
+						<div class="card-body">
+							<p class="eyebrow help_label">{offer.label}</p>
+							<h3 class="h4 help_title">{offer.title}</h3>
+							<p class="p-sm help_text">{offer.text}</p>
+							<a
+								href={offer.href}
+								class:list={['button', 'help_button', { 'is-secondary': !offer.primary }]}
+							>
+								{offer.button}
+							</a>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.help_grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.help_card {
+		background-color: var(--color-white);
+	}
+
+	.help_label {
+		margin-bottom: 1.5em;
+	}
+
+	.help_title {
+		margin: 0 0 16px;
+	}
+
+	.help_text {
+		margin-bottom: 14px;
+	}
+
+	.help_button {
+		margin-top: auto;
+	}
+
+	@media (max-width: 991px) {
+		.help_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

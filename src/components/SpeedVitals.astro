@@ -1,0 +1,121 @@
+---
+// /site-speed: "Core Web Vitals" (sticky intro + three metric cards)
+
+interface Vital {
+	title: string;
+	text: string;
+	target: string;
+}
+
+const vitals: Vital[] = [
+	{
+		title: 'LCP, Largest Contentful Paint',
+		text: 'How long until the main content shows, usually the hero image or heading.',
+		target: 'Good: 2.5 seconds or less',
+	},
+	{
+		title: 'INP, Interaction to Next Paint',
+		text: 'How quickly the page reacts when someone taps or clicks.',
+		target: 'Good: 200 milliseconds or less',
+	},
+	{
+		title: 'CLS, Cumulative Layout Shift',
+		text: 'How much the page jumps around while it loads.',
+		target: 'Good: 0.1 or less',
+	},
+];
+---
+
+<section id="speed-check" class="section">
+	<div class="container vitals_layout">
+		<div class="vitals_intro u-sticky-desktop">
+			<p class="eyebrow vitals_eyebrow">Core Web Vitals</p>
+			<h2 class="h2 vitals_title">The three numbers Google looks at.</h2>
+			<p class="p-lg vitals_text">
+				You can check your own site for free. Open PageSpeed Insights, paste your
+				URL and look at the mobile result first. The field data at the top shows
+				what real visitors experience.
+			</p>
+			<a
+				href="https://pagespeed.web.dev/"
+				class="button is-secondary"
+				target="_blank"
+				rel="noopener"
+			>
+				Open PageSpeed Insights
+			</a>
+		</div>
+
+		<ul class="vitals_list" role="list">
+			{
+				vitals.map((vital) => (
+					<li class="card">
+						<div class="card-body">
+							<h3 class="h5 vitals_card-title">{vital.title}</h3>
+							<p class="p-sm vitals_card-text">{vital.text}</p>
+							<p class="eyebrow">{vital.target}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	/* Same layout as HomeProcess: 41.67% sticky left, 50% right */
+	.vitals_layout {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+	}
+
+	.vitals_intro {
+		width: 41.67%;
+	}
+
+	.vitals_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.vitals_title {
+		margin-bottom: 0.2em;
+	}
+
+	.vitals_text {
+		margin-bottom: 20px;
+		color: var(--color-mid-gray-2);
+	}
+
+	.vitals_list {
+		width: 50%;
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-sm);
+		padding: 0;
+		list-style: none;
+	}
+
+	.vitals_card-title {
+		margin: 0 0 14px;
+	}
+
+	.vitals_card-text {
+		margin-bottom: 14px;
+	}
+
+	@media (max-width: 991px) {
+		.vitals_layout {
+			flex-direction: column;
+		}
+
+		.vitals_intro {
+			width: 100%;
+			margin-bottom: 48px;
+		}
+
+		.vitals_list {
+			width: 100%;
+		}
+	}
+</style>

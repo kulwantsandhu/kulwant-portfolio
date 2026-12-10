@@ -1,0 +1,72 @@
+---
+// Dark hero for inner pages: full-scale H1 + lead on the left,
+// two buttons aligned to the bottom on the right.
+
+interface HeroLink {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	lead: string;
+	primary: HeroLink;
+	secondary: HeroLink;
+}
+
+const { eyebrow, title, lead, primary, secondary } = Astro.props;
+---
+
+<section class="section u-mode-dark page-hero">
+	<div class="container page-hero_row">
+		<div class="page-hero_content">
+			<p class="eyebrow page-hero_eyebrow">{eyebrow}</p>
+			<h1 class="h1">{title}</h1>
+			<p class="p-lg page-hero_lead">{lead}</p>
+		</div>
+		<div class="page-hero_buttons">
+			<a href={primary.href} class="button">{primary.label}</a>
+			<a href={secondary.href} class="button is-secondary">{secondary.label}</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.page-hero_row {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: var(--gap-lg);
+	}
+
+	.page-hero_content {
+		width: 66.67%;
+	}
+
+	.page-hero_eyebrow {
+		margin-bottom: 1.5em;
+		color: var(--accent);
+	}
+
+	.page-hero_lead {
+		margin-top: 20px;
+	}
+
+	.page-hero_buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--gap-sm);
+	}
+
+	@media (max-width: 991px) {
+		.page-hero_row {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.page-hero_content {
+			width: 100%;
+		}
+	}
+</style>

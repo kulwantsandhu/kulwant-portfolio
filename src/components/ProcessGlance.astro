@@ -1,14 +1,12 @@
 ---
 // "At a glance": one link card per phase, jumping to its section below.
+import SectionHeading from './SectionHeading.astro';
 import { pad, phases } from '../data/process';
 ---
 
 <section class="section glance">
 	<div class="container">
-		<div class="glance_heading">
-			<p class="eyebrow glance_eyebrow">At a glance</p>
-			<h2 class="h2">Plan, set up, build, check, launch.</h2>
-		</div>
+		<SectionHeading eyebrow="At a glance" title="Plan, set up, build, check, launch." />
 
 		<ul class="glance_grid" role="list">
 			{
@@ -38,15 +36,6 @@ import { pad, phases } from '../data/process';
 </section>
 
 <style>
-	.glance_heading {
-		max-width: 66.67%;
-		margin-bottom: 48px;
-	}
-
-	.glance_eyebrow {
-		margin-bottom: 1.5em;
-	}
-
 	/* 6-column grid: first 3 cards take 2 columns each (one row of 3),
 	   last 2 cards take 3 columns each (one row of 2) */
 	.glance_grid {
@@ -84,10 +73,6 @@ import { pad, phases } from '../data/process';
 	}
 
 	@media (max-width: 991px) {
-		.glance_heading {
-			max-width: none;
-		}
-
 		.glance_grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

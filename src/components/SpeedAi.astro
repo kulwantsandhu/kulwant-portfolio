@@ -1,0 +1,101 @@
+---
+// /site-speed: "AI and me" (what the tools do vs. what I do)
+import SectionHeading from './SectionHeading.astro';
+
+interface Column {
+	label: string;
+	lime?: boolean;
+	lines: string[];
+}
+
+const columns: Column[] = [
+	{
+		label: 'What the tools do',
+		lines: [
+			'Crawls every page and CMS template, including pages nobody remembers',
+			'Runs speed tests across the whole site and reads the raw data',
+			'Groups hundreds of warnings into a few root causes',
+			'Drafts the first version of the report',
+		],
+	},
+	{
+		label: 'What I do',
+		lime: true,
+		lines: [
+			'Decide what is worth fixing for your goals',
+			'Build every fix by hand in Webflow, on your class system',
+			'Keep the design and animations exactly as they are',
+			'Test on real phones and slow networks',
+			'Explain the changes in plain language, with a Loom video',
+		],
+	},
+];
+---
+
+<section class="section u-mode-dark">
+	<div class="container">
+		<SectionHeading
+			eyebrow="AI and me"
+			title="AI finds the problems fast. I fix them properly."
+			lead="I use AI tools for the slow, repetitive part of an audit. The decisions and the actual fixes are my work."
+		/>
+
+		<ul class="ai_grid" role="list">
+			{
+				columns.map((column) => (
+					<li class="card ai_card">
+						<div class="card-body">
+							<p class:list={['eyebrow', 'ai_label', { 'is-lime': column.lime }]}>
+								{column.label}
+							</p>
+							<ul class="ai_lines" role="list">
+								{column.lines.map((line) => (
+									<li class="p-sm">{line}</li>
+								))}
+							</ul>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.ai_grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Darker border than the light-mode cards, so it shows on black */
+	.ai_card {
+		border-color: var(--color-mid-gray-2);
+	}
+
+	.ai_label {
+		margin-bottom: 1.5em;
+		color: var(--text);
+	}
+
+	.ai_label.is-lime {
+		color: var(--accent);
+	}
+
+	.ai_lines {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 0;
+		list-style: none;
+		color: var(--text);
+	}
+
+	@media (max-width: 991px) {
+		.ai_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

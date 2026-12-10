@@ -1,0 +1,27 @@
+---
+// /site-speed: "Why it matters"
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const reasons: CardGridItem[] = [
+	{
+		title: 'People leave',
+		text: 'Most visitors on a phone will not wait for a page that takes several seconds to show something useful. They go back to the search results.',
+	},
+	{
+		title: 'Search rankings drop',
+		text: 'Core Web Vitals are part of how Google ranks pages. A slow site competes with one hand tied behind its back.',
+	},
+	{
+		title: 'Ads cost more',
+		text: 'Paid traffic that lands on a slow page bounces before it converts, so every click is worth less.',
+	},
+];
+---
+
+<section class="section">
+	<div class="container">
+		<SectionHeading eyebrow="Why it matters" title="A slow page costs more than a few seconds." />
+		<CardGrid items={reasons} />
+	</div>
+</section>

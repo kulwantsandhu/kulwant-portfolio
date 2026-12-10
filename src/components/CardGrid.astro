@@ -1,0 +1,70 @@
+---
+// Grid of simple cards: optional eyebrow, H5-style title, small text.
+// Columns: `columns` on desktop, `tabletColumns` at ≤991px, always 1 at ≤767px.
+
+export interface CardGridItem {
+	eyebrow?: string;
+	title: string;
+	text: string;
+}
+
+interface Props {
+	items: CardGridItem[];
+	columns?: 2 | 3;
+	tabletColumns?: 1 | 2;
+	/** White cards, for light gray sections */
+	white?: boolean;
+}
+
+const { items, columns = 3, tabletColumns = 2, white = false } = Astro.props;
+---
+
+<!-- The column counts are passed to CSS as custom properties -->
+<ul class="card-grid" role="list" style={`--cols: ${columns}; --cols-tablet: ${tabletColumns};`}>
+	{
+		items.map((item) => (
+			<li class:list={['card', { 'card-grid_card-white': white }]}>
+				<div class="card-body">
+					{item.eyebrow && <p class="eyebrow card-grid_eyebrow">{item.eyebrow}</p>}
+					<h3 class="h5 card-grid_title">{item.title}</h3>
+					<p class="p-sm">{item.text}</p>
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.card-grid_card-white {
+		background-color: var(--color-white);
+	}
+
+	.card-grid_eyebrow {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.card-grid_title {
+		margin: 0 0 14px;
+	}
+
+	@media (max-width: 991px) {
+		.card-grid {
+			grid-template-columns: repeat(var(--cols-tablet), minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 767px) {
+		.card-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

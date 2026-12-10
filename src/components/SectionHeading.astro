@@ -1,0 +1,43 @@
+---
+// Heading block at the top of a section: eyebrow, H2 and an optional lead.
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	lead?: string;
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<div class="section-heading">
+	<p class="eyebrow section-heading_eyebrow">{eyebrow}</p>
+	<h2 class:list={['h2', { 'section-heading_title-with-lead': lead }]}>{title}</h2>
+	{lead && <p class="p-lg section-heading_lead">{lead}</p>}
+</div>
+
+<style>
+	.section-heading {
+		max-width: 66.67%;
+		margin-bottom: 48px;
+	}
+
+	.section-heading_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	/* Small gap only when a lead follows; otherwise the h2 has no margin */
+	.section-heading_title-with-lead {
+		margin-bottom: 0.2em;
+	}
+
+	.section-heading_lead {
+		color: var(--color-mid-gray-2);
+	}
+
+	@media (max-width: 991px) {
+		.section-heading {
+			max-width: none;
+		}
+	}
+</style>

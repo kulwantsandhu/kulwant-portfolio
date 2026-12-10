@@ -1,0 +1,31 @@
+---
+// /site-speed: "Questions"
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const questions: CardGridItem[] = [
+	{
+		title: 'Will my site look different after the fixes?',
+		text: 'No. The design, content and animations stay the same. Only how they load changes.',
+	},
+	{
+		title: 'Do you need access to my Webflow project?',
+		text: 'For fixes, yes, usually as a guest or editor on the workspace. For an audit, the live site is enough.',
+	},
+	{
+		title: 'Can you promise a 100 score?',
+		text: 'No, and nobody honestly can. Third-party scripts you need may cost a few points. I aim for good Core Web Vitals for real visitors, which is what matters.',
+	},
+	{
+		title: 'How long does it take?',
+		text: 'An audit is quick. Fixes depend on the size of the site and what we find. You get a clear plan before any work starts.',
+	},
+];
+---
+
+<section class="section">
+	<div class="container">
+		<SectionHeading eyebrow="Questions" title="Things people usually ask." />
+		<CardGrid items={questions} columns={2} tabletColumns={2} />
+	</div>
+</section>
