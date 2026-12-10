@@ -1,0 +1,121 @@
+---
+// "At a glance": one link card per phase, jumping to its section below.
+import { pad, phases } from '../data/process';
+---
+
+<section class="section glance">
+	<div class="container">
+		<div class="glance_heading">
+			<p class="eyebrow glance_eyebrow">At a glance</p>
+			<h2 class="h2">Plan, set up, build, check, launch.</h2>
+		</div>
+
+		<ul class="glance_grid" role="list">
+			{
+				phases.map((phase) => {
+					// "Steps 01 to 03", from the phase's first and last step
+					const first = phase.steps[0].num;
+					const last = phase.steps[phase.steps.length - 1].num;
+
+					return (
+						<li>
+							<a href={`#${phase.id}`} class="card is-link" data-hover-card>
+								<div class="card-body">
+									<p class="eyebrow glance_number">Phase {pad(phase.number)}</p>
+									<h3 class="h4 glance_title">{phase.title}</h3>
+									<p class="p-sm glance_text">{phase.lead}</p>
+									<span class="eyebrow card-cta u-link-underline glance_cta" data-hover-line>
+										Steps {first} to {last}
+									</span>
+								</div>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.glance_heading {
+		max-width: 66.67%;
+		margin-bottom: 48px;
+	}
+
+	.glance_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	/* 6-column grid: first 3 cards take 2 columns each (one row of 3),
+	   last 2 cards take 3 columns each (one row of 2) */
+	.glance_grid {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.glance_grid > li {
+		grid-column: span 3;
+	}
+
+	.glance_grid > li:nth-child(-n + 3) {
+		grid-column: span 2;
+	}
+
+	.glance_number {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.glance_title {
+		margin: 0 0 16px;
+	}
+
+	.glance_text {
+		margin-bottom: 14px;
+		line-height: 1.5;
+	}
+
+	.glance_cta {
+		color: var(--color-mid-gray-2);
+	}
+
+	@media (max-width: 991px) {
+		.glance_heading {
+			max-width: none;
+		}
+
+		.glance_grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		/* Same selectors as above, so these win by coming later */
+		.glance_grid > li,
+		.glance_grid > li:nth-child(-n + 3) {
+			grid-column: span 1;
+		}
+
+		.glance_grid > li:last-child {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.glance_grid {
+			grid-template-columns: 1fr;
+		}
+
+		.glance_grid > li:last-child {
+			grid-column: auto;
+		}
+	}
+</style>
+
+<script>
+	import { initHoverLines } from '../scripts/hover-line';
+
+	initHoverLines();
+</script>

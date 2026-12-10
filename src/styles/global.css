@@ -300,6 +300,53 @@ h6,
 	color: var(--bg);
 }
 
+/* ---------- Cards ---------- */
+.card {
+	display: flex;
+	flex-direction: column;
+	/* Fills its grid cell, so cards in a row share one height */
+	height: 100%;
+	border: 1px solid var(--color-mid-gray-1);
+	border-radius: var(--radius);
+}
+
+/* Whole card is a link; its .card-cta label gets the hover line */
+.card.is-link {
+	color: var(--text);
+	text-decoration: none;
+}
+
+/* CTA label at the bottom of a card. Add .u-link-underline for the line,
+   and data-hover-line + data-hover-card (src/scripts/hover-line.ts) to make
+   it grow from the side the mouse enters. */
+.card-cta {
+	margin-top: auto;
+}
+
+.card.is-link:hover .card-cta,
+.card.is-link:focus-visible .card-cta {
+	background-size: 100% 1px;
+}
+
+.card-body {
+	/* Fills the card, so margin-top: auto can push a button to the bottom */
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: var(--card-padding);
+}
+
+/* ---------- Layout utilities ---------- */
+/* Sticky column on desktop only; below 992px columns stack and it scrolls normally.
+   Its flex/grid parent needs align-items: flex-start (or start). */
+@media (min-width: 992px) {
+	.u-sticky-desktop {
+		position: sticky;
+		top: 96px;
+	}
+}
+
 /* ---------- Section modes ---------- */
 .u-bg-lightgray {
 	--bg: var(--color-light-gray);

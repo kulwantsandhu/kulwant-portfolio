@@ -3,10 +3,22 @@ import Layout from '../layouts/Layout.astro';
 import HomeHero from '../components/HomeHero.astro';
 import HomeServices from '../components/HomeServices.astro';
 import HomeLab from '../components/HomeLab.astro';
+import HomeProcess from '../components/HomeProcess.astro';
+import HomeWhy from '../components/HomeWhy.astro';
+import HomeWorkWithMe from '../components/HomeWorkWithMe.astro';
+import CtaSection from '../components/CtaSection.astro';
 ---
 
 <Layout title="Kulwant Singh | Webflow developer">
 	<HomeHero />
 	<HomeServices />
 	<HomeLab />
+	<HomeProcess />
+	<HomeWhy />
+	<HomeWorkWithMe />
+	<CtaSection
+		heading="Hiring a Webflow developer?"
+		primary={{ label: 'Hire me', href: '/hire-me' }}
+		secondary={{ label: 'Book a call', href: '/hire-me#hire-book' }}
+	/>
 </Layout>

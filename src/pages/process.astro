@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProcessHero from '../components/ProcessHero.astro';
+import ProcessGlance from '../components/ProcessGlance.astro';
+import ProcessPhase from '../components/ProcessPhase.astro';
+import ProcessRules from '../components/ProcessRules.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { phases } from '../data/process';
+---
+
+<Layout
+	title="How I build and launch Webflow sites | Kulwant Singh"
+	description="The order I build every Webflow site in: design check, MAST style guide, CMS, components, SEO, performance, QA and launch."
+>
+	<ProcessHero />
+	<ProcessGlance />
+	{phases.map((phase) => <ProcessPhase phase={phase} />)}
+	<ProcessRules />
+	<CtaSection
+		heading="Want your next site built this way?"
+		primary={{ label: 'Hire me', href: '/hire-me' }}
+		secondary={{ label: 'See my SEO setup', href: '/seo' }}
+	/>
+</Layout>

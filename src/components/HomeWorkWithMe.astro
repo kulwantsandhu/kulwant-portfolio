@@ -1,0 +1,105 @@
+---
+// "Work with me": full-time vs. project work, each with its own button.
+
+interface Option {
+	label: string;
+	title: string;
+	text: string;
+	button: string;
+	href: string;
+	secondary?: boolean;
+}
+
+const options: Option[] = [
+	{
+		label: 'Full-time',
+		title: 'Join your team',
+		text: 'A remote Webflow developer who fits into your process, from design handoff to launch. Comfortable with async work, code reviews and clear handovers.',
+		button: 'Talk about a role',
+		href: '/hire-me',
+	},
+	{
+		label: 'Projects',
+		title: 'Build or fix a site',
+		text: 'New builds, redesigns, animation work or speed fixes, with a clear plan and a fixed scope.',
+		button: 'Start a project',
+		href: '/hire-me',
+		secondary: true,
+	},
+];
+---
+
+<section class="section work">
+	<div class="container">
+		<div class="work_heading">
+			<p class="eyebrow work_eyebrow">Work with me</p>
+			<h2 class="h2">Full-time on your team, or project by project.</h2>
+		</div>
+
+		<ul class="work_grid" role="list">
+			{
+				options.map((option) => (
+					<li class="card">
+						<div class="card-body">
+							<p class="eyebrow work_label">{option.label}</p>
+							<h3 class="h3 work_card-title">{option.title}</h3>
+							<p class="p-sm work_text">{option.text}</p>
+							<a
+								href={option.href}
+								class:list={['button', 'work_button', { 'is-secondary': option.secondary }]}
+							>
+								{option.button}
+							</a>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.work_heading {
+		max-width: 66.67%;
+		margin-bottom: 48px;
+	}
+
+	.work_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.work_grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.work_label {
+		margin-bottom: 1.5em;
+	}
+
+	.work_card-title {
+		margin: 0 0 0.3em;
+	}
+
+	.work_text {
+		margin-bottom: 14px;
+	}
+
+	/* Sits at the bottom so both buttons line up across the row */
+	.work_button {
+		margin-top: auto;
+	}
+
+	@media (max-width: 991px) {
+		.work_heading {
+			max-width: none;
+		}
+
+		.work_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

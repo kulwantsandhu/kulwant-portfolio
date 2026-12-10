@@ -1,0 +1,58 @@
+---
+// Closing call to action: dark band with a heading and two buttons.
+// Used at the bottom of pages; each page passes its own text and links.
+
+interface CtaLink {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	heading: string;
+	primary: CtaLink;
+	secondary: CtaLink;
+}
+
+const { heading, primary, secondary } = Astro.props;
+---
+
+<section class="section u-mode-dark cta">
+	<div class="container cta_row">
+		<h2 class="h2 cta_title">{heading}</h2>
+		<div class="cta_buttons">
+			<a href={primary.href} class="button">{primary.label}</a>
+			<a href={secondary.href} class="button is-secondary">{secondary.label}</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta_row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--gap-lg);
+	}
+
+	.cta_title {
+		max-width: 58.33%;
+	}
+
+	.cta_buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--gap-sm);
+	}
+
+	@media (max-width: 991px) {
+		.cta_row {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.cta_title {
+			max-width: none;
+		}
+	}
+</style>

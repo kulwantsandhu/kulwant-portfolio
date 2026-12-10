@@ -55,18 +55,20 @@ const services: Service[] = [
 					return (
 						<li>
 							<Card
-								class="services_card"
+								class:list={['card', { 'is-link': service.href }]}
 								href={service.href}
-								data-service-card={service.href ? '' : undefined}
+								data-hover-card={service.href ? '' : undefined}
 							>
-								<p class="eyebrow services_number">{number}</p>
-								<h3 class="h4 services_title">{service.title}</h3>
-								<p class="p-sm services_text">{service.text}</p>
-								{service.cta && (
-									<span class="eyebrow services_cta u-link-underline" data-service-cta>
-										{service.cta}
-									</span>
-								)}
+								<div class="card-body">
+									<p class="eyebrow services_number">{number}</p>
+									<h3 class="h4 services_title">{service.title}</h3>
+									<p class="p-sm services_text">{service.text}</p>
+									{service.cta && (
+										<span class="eyebrow card-cta u-link-underline" data-hover-line>
+											{service.cta}
+										</span>
+									)}
+								</div>
 							</Card>
 						</li>
 					);
@@ -96,18 +98,7 @@ const services: Service[] = [
 		list-style: none;
 	}
 
-	/* ---------- Card ---------- */
-	.services_card {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		padding: var(--card-padding);
-		border: 1px solid var(--color-mid-gray-1);
-		border-radius: var(--radius);
-		color: var(--text);
-		text-decoration: none;
-	}
-
+	/* ---------- Card (.card, .card-body, .card-cta live in global.css) ---------- */
 	.services_number {
 		margin-bottom: 1.5em;
 		color: var(--color-mid-gray-2);
@@ -121,19 +112,6 @@ const services: Service[] = [
 		/* 14px gap also keeps the CTA at least 12px below the text */
 		margin-bottom: 14px;
 		line-height: 1.5;
-	}
-
-	/* ---------- CTA label ---------- */
-	/* .u-link-underline (global.css) draws the line; here it reacts to the
-	   whole card, not just the label. The script sets which side it grows from. */
-	.services_cta {
-		align-self: flex-start;
-		margin-top: auto;
-	}
-
-	.services_card:hover .services_cta,
-	.services_card:focus-visible .services_cta {
-		background-size: 100% 1px;
 	}
 
 	/* ---------- Breakpoints ---------- */
@@ -155,22 +133,8 @@ const services: Service[] = [
 </style>
 
 <script>
-	// Anchor the underline on the side the mouse is on: on enter it grows
-	// from that side, on leave it shrinks back toward that side.
-	// Only background-size is animated, so switching the anchor is instant.
-	const cards = document.querySelectorAll<HTMLElement>('[data-service-card]');
+	// Direction-aware hover line (shared with the /process "At a glance" cards)
+	import { initHoverLines } from '../scripts/hover-line';
 
-	cards.forEach((card) => {
-		const cta = card.querySelector<HTMLElement>('[data-service-cta]');
-		if (!cta) return;
-
-		const setSide = (event: MouseEvent) => {
-			const rect = card.getBoundingClientRect();
-			const fromLeft = event.clientX < rect.left + rect.width / 2;
-			cta.style.backgroundPosition = fromLeft ? '0 100%' : '100% 100%';
-		};
-
-		card.addEventListener('mouseenter', setSide);
-		card.addEventListener('mouseleave', setSide);
-	});
+	initHoverLines();
 </script>

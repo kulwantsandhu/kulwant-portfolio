@@ -1,0 +1,83 @@
+---
+// "Why work with me": three reasons on white cards.
+
+interface Reason {
+	title: string;
+	text: string;
+}
+
+const reasons: Reason[] = [
+	{
+		title: 'I build for the people who edit the site',
+		text: 'Clear class names, CMS fields with help text and components with slots. The client team should never be scared to touch the site.',
+	},
+	{
+		title: 'I test before QA does',
+		text: 'Every page on real browsers and phones before it goes to QA. That is why QA comes back with a handful of small points, not a long list.',
+	},
+	{
+		title: 'I hand over properly',
+		text: 'A Loom walkthrough of the Editor and CMS, and a style guide page for whoever works on the site next.',
+	},
+];
+---
+
+<section class="section u-bg-lightgray why">
+	<div class="container">
+		<div class="why_heading">
+			<p class="eyebrow why_eyebrow">Why work with me</p>
+			<h2 class="h2">What teams notice after the first project.</h2>
+		</div>
+
+		<ul class="why_grid" role="list">
+			{
+				reasons.map((reason) => (
+					<li class="card why_card">
+						<div class="card-body">
+							<h3 class="h5 why_card-title">{reason.title}</h3>
+							<p class="p-sm">{reason.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.why_heading {
+		max-width: 66.67%;
+		margin-bottom: 48px;
+	}
+
+	.why_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	/* Grid items stretch by default, so cards in a row share one height */
+	.why_grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.why_card {
+		background-color: var(--color-white);
+	}
+
+	.why_card-title {
+		margin: 0 0 14px;
+	}
+
+	@media (max-width: 991px) {
+		.why_heading {
+			max-width: none;
+		}
+
+		.why_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

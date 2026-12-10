@@ -1,0 +1,123 @@
+---
+// "How I work": sticky intro on the left, five phase cards on the right.
+
+interface Phase {
+	title: string;
+	text: string;
+}
+
+const phases: Phase[] = [
+	{
+		title: 'Plan',
+		text: 'Figma file and sitemap checked, CMS and components planned before any build.',
+	},
+	{
+		title: 'Foundation',
+		text: 'MAST style guide, CMS collections and global components.',
+	},
+	{
+		title: 'Build',
+		text: 'Pages section by section, responsive as I go, with motion where it helps.',
+	},
+	{
+		title: 'Launch-ready',
+		text: 'Final content, SEO, speed and accessibility, then my own test before QA.',
+	},
+	{
+		title: 'Launch',
+		text: 'Client sign-off, go live, and a Loom walkthrough for the team.',
+	},
+];
+---
+
+<section class="section process">
+	<div class="container process_layout">
+		<div class="process_intro u-sticky-desktop">
+			<p class="eyebrow process_eyebrow">How I work</p>
+			<h2 class="h2 process_title">The same order on every project.</h2>
+			<p class="p-lg process_text">
+				Most problems on a Webflow site come from skipping a step early on. So I
+				do not skip them.
+			</p>
+			<a href="/process" class="button is-secondary">Read the full process</a>
+		</div>
+
+		<ol class="process_list" role="list">
+			{
+				phases.map((phase, index) => (
+					<li class="card">
+						<div class="card-body">
+							<p class="eyebrow process_phase">
+								Phase {String(index + 1).padStart(2, '0')}
+							</p>
+							<h3 class="h5 process_card-title">{phase.title}</h3>
+							<p class="p-sm">{phase.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	/* 41.67% (5/12) left, 50% (6/12) right, one empty 1/12 column between */
+	.process_layout {
+		display: flex;
+		justify-content: space-between;
+		/* Needed for sticky: a stretched column would be as tall as the row
+		   and have no room to stick */
+		align-items: flex-start;
+	}
+
+	/* Sticky on desktop via .u-sticky-desktop (global.css) */
+	.process_intro {
+		width: 41.67%;
+	}
+
+	.process_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.process_title {
+		margin-bottom: 0.2em;
+	}
+
+	.process_text {
+		margin-bottom: 20px;
+		color: var(--color-mid-gray-2);
+	}
+
+	.process_list {
+		width: 50%;
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-sm);
+		padding: 0;
+		list-style: none;
+	}
+
+	.process_phase {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.process_card-title {
+		margin: 0 0 14px;
+	}
+
+	@media (max-width: 991px) {
+		.process_layout {
+			flex-direction: column;
+		}
+
+		.process_intro {
+			width: 100%;
+			margin-bottom: 48px;
+		}
+
+		.process_list {
+			width: 100%;
+		}
+	}
+</style>

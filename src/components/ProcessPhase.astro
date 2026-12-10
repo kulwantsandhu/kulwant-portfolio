@@ -1,0 +1,116 @@
+---
+// One phase of the process: sticky intro on the left, its steps on the right.
+// Odd phases (1, 3, 5) sit on light gray with white cards; even phases on white.
+import { pad, type ProcessPhase } from '../data/process';
+
+interface Props {
+	phase: ProcessPhase;
+}
+
+const { phase } = Astro.props;
+const isGray = phase.number % 2 === 1;
+---
+
+<section id={phase.id} class:list={['section', 'phase', { 'u-bg-lightgray': isGray }]}>
+	<div class="container phase_layout">
+		<div class="phase_intro u-sticky-desktop">
+			<p class="eyebrow phase_eyebrow">Phase {pad(phase.number)}</p>
+			<h2 class="h2 phase_title">{phase.title}</h2>
+			<p class="p-lg phase_lead">{phase.lead}</p>
+			<p class="p-sm phase_note">{phase.note}</p>
+		</div>
+
+		<ol class="phase_steps" role="list">
+			{
+				phase.steps.map((step) => (
+					<li class:list={['card', { phase_card: isGray }]}>
+						<div class="card-body">
+							<p class="eyebrow phase_step-number">Step {step.num}</p>
+							<h3 class="h4 phase_step-title">{step.title}</h3>
+							<p class="p-sm phase_step-text">{step.text}</p>
+							<p class="p-sm">
+								<strong>You get:</strong> {step.youGet}
+							</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	/* 33.33% (4/12) left, 58.33% (7/12) right, one empty 1/12 column between */
+	.phase_layout {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start; /* lets the intro stick */
+	}
+
+	.phase_intro {
+		width: 33.33%;
+	}
+
+	.phase_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.phase_title {
+		margin-bottom: 0.2em;
+	}
+
+	.phase_lead {
+		margin-bottom: 20px;
+	}
+
+	.phase_note {
+		color: var(--color-mid-gray-2);
+	}
+
+	/* ---------- Steps ---------- */
+	.phase_steps {
+		width: 58.33%;
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-sm);
+		padding: 0;
+		list-style: none;
+	}
+
+	/* White cards on the light gray phases */
+	.phase_card {
+		background-color: var(--color-white);
+	}
+
+	.phase_step-number {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.phase_step-title {
+		margin: 0 0 16px;
+	}
+
+	.phase_step-text {
+		margin-bottom: 14px;
+	}
+
+	strong {
+		font-weight: 700;
+	}
+
+	@media (max-width: 991px) {
+		.phase_layout {
+			flex-direction: column;
+		}
+
+		.phase_intro {
+			width: 100%;
+			margin-bottom: 48px;
+		}
+
+		.phase_steps {
+			width: 100%;
+		}
+	}
+</style>
