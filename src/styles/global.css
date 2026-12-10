@@ -20,6 +20,9 @@
 	--color-line-on-light: #1616161f;
 	--color-line-on-dark: #ffffff26;
 	--color-text-muted-on-dark: #ffffffb3;
+	/* Illustration grays (hero canvas cards) */
+	--color-gray-850: #262626;
+	--color-gray-750: #3a3a3a;
 
 	/* Theme (switched by .u-mode-dark / .u-bg-lightgray) */
 	--bg: var(--color-white);
@@ -31,6 +34,7 @@
 	/* Typography */
 	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+	--h1-hero-size: clamp(2.25rem, 1.7602rem + 2.449vw, 3.75rem);
 	--h1-size: clamp(2.5rem, 1.1939rem + 6.5306vw, 6.5rem);
 	--h2-size: clamp(2rem, 1.102rem + 4.4898vw, 4.75rem);
 	--h3-size: clamp(1.5rem, 1.0102rem + 2.449vw, 3rem);
@@ -158,6 +162,7 @@ a {
 
 /* ---------- Typography ---------- */
 h1,
+.h1,
 h2,
 h3,
 h4,
@@ -167,10 +172,19 @@ h6 {
 	text-wrap: balance;
 }
 
-h1 {
+h1,
+.h1 {
 	font-size: var(--h1-size);
 	line-height: 0.95;
 	letter-spacing: -0.05em;
+}
+
+/* Smaller H1 for the home hero: 36px at 320px → 60px at 1300px */
+.h1.is-hero {
+	font-size: var(--h1-hero-size);
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
 }
 
 h2 {

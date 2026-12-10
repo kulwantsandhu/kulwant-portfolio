@@ -1,0 +1,200 @@
+---
+// Home hero: intro text on the left, animated "site being built" canvas on the right.
+---
+
+<section class="section u-mode-dark hero">
+	<div class="container hero_grid">
+		<div class="hero_content">
+			<p class="eyebrow hero_eyebrow">Kulwant Singh / Webflow developer</p>
+			<h1 class="h1 is-hero">From Figma file to a Webflow site your team can run.</h1>
+			<p class="p-lg hero_text">
+				I build clean, fast Webflow sites on the MAST framework, with CMS your
+				editors understand and motion written by hand in GSAP.
+			</p>
+			<p class="p-sm hero_note">Open to full-time remote roles and freelance projects.</p>
+			<div class="hero_buttons">
+				<a href="/hire-me" class="button">Hire me</a>
+				<a href="/process" class="button is-secondary">See how I work</a>
+			</div>
+		</div>
+
+		<div class="hero_visual" data-hero-visual>
+			<canvas class="hero_canvas" aria-hidden="true" data-hero-canvas></canvas>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding-block: 3rem;
+	}
+
+	.hero_grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: center;
+		gap: var(--gap-lg);
+	}
+
+	/* ---------- Text ---------- */
+	.hero_eyebrow {
+		margin-bottom: 1.5em;
+		letter-spacing: 0.1em;
+		color: var(--accent);
+	}
+
+	.hero_text {
+		margin-block: 20px;
+		line-height: 1.5;
+	}
+
+	.hero_note {
+		color: var(--accent);
+	}
+
+	.hero_buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--gap-sm);
+		margin-top: 32px;
+	}
+
+	/* ---------- Canvas card ---------- */
+	.hero_visual {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border: 1px solid var(--color-mid-gray-2);
+		background-color: var(--color-black);
+	}
+
+	.hero_canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* ---------- Breakpoints ---------- */
+	@media (max-width: 991px) {
+		.hero_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+
+	const card = document.querySelector<HTMLElement>('[data-hero-visual]');
+	const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+	const ctx = canvas?.getContext('2d');
+
+	if (card && canvas && ctx) {
+		// ---------- Colors from global.css variables ----------
+		const css = getComputedStyle(document.documentElement);
+		const cssVar = (name: string) => css.getPropertyValue(name).trim();
+		const L = cssVar('--color-lime');
+		const W = cssVar('--color-white');
+		const G = cssVar('--color-mid-gray-2');
+		const K = cssVar('--color-black');
+		const CARD = cssVar('--color-gray-850'); // was '#262626'
+		const BLOCK = cssVar('--color-gray-750'); // was '#3a3a3a'
+
+		// ---------- Drawing (ported from the Webflow site) ----------
+		function cyc(t: number, d: number) { return (t % d) / d; }
+		function ez(x: number) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+		function lerp(a: number, b: number, p: number) { return a + (b - a) * p; }
+		function build(c: CanvasRenderingContext2D, w: number, h: number, t: number) {
+			var TAU=Math.PI*2, p=cyc(t,8); function a(s: number,d: number){return ez((p-s)/d);}
+			var x0=w*.05,y0=h*.07,bw=w*.9,bh=h*.86,top=y0+22,ix=x0+bw*.07,iw=bw*.86,ih=bh-22;
+			c.strokeStyle=G;c.lineWidth=1;c.beginPath();c.rect(x0,y0,bw,bh);c.stroke();
+			c.beginPath();c.moveTo(x0,top);c.lineTo(x0+bw,top);c.stroke();
+			for(var i=0;i<3;i++){c.fillStyle=i?G:L;c.beginPath();c.arc(x0+12+i*11,y0+11,3,0,TAU);c.fill();}
+			var g=a(.02,.08)*(1-a(.8,.1));c.globalAlpha=.22*g;c.strokeStyle=L;
+			for(i=0;i<=12;i++){var gx=ix+iw*i/12;c.beginPath();c.moveTo(gx,top+6);c.lineTo(gx,top+6+(ih-12)*g);c.stroke();}
+			c.globalAlpha=1;
+			var n=a(.1,.08),ny=top+ih*.08;c.globalAlpha=n;c.fillStyle=W;c.fillRect(ix,ny,iw*.12,ih*.035);
+			for(i=0;i<3;i++){c.fillStyle=G;c.fillRect(ix+iw*(.5+i*.1),ny+ih*.008,iw*.07,ih*.02);}
+			c.fillStyle=L;c.fillRect(ix+iw*.86,ny-ih*.008,iw*.14,ih*.05);c.globalAlpha=1;
+			var l1=a(.2,.1),l2=a(.28,.1),hy=top+ih*.24;c.fillStyle=W;
+			c.fillRect(ix,hy,iw*.62*l1,ih*.075);c.fillRect(ix,hy+ih*.1,iw*.44*l2,ih*.075);
+			var pl=a(.38,.08);c.fillStyle=G;c.fillRect(ix,hy+ih*.22,iw*.5*pl,ih*.018);c.fillRect(ix,hy+ih*.26,iw*.38*pl,ih*.018);
+			var b=a(.46,.06),bx=ix,by=hy+ih*.33,bwid=iw*.18,bht=ih*.07,bs=b<1?b*1.08:1;
+			c.save();c.translate(bx+bwid/2,by+bht/2);c.scale(bs,bs);c.fillStyle=L;c.fillRect(-bwid/2,-bht/2,bwid,bht);c.restore();
+			for(i=0;i<3;i++){var q=a(.54+i*.05,.08),cx=ix+i*(iw*.34),cy=top+ih*.66+(1-q)*ih*.08;
+				c.globalAlpha=q;c.fillStyle=CARD;c.fillRect(cx,cy,iw*.31,ih*.26);
+				c.fillStyle=i===1?L:G;c.fillRect(cx+iw*.02,cy+ih*.04,iw*.1,ih*.02);
+				c.fillStyle=BLOCK;c.fillRect(cx+iw*.02,cy+ih*.1,iw*.24,ih*.1);}
+			c.globalAlpha=1;
+			var mv=a(.68,.1),tx=bx+bwid*.6,ty=by+bht*.6,px=lerp(x0+bw*.85,tx,mv),py=lerp(y0+bh*.9,ty,mv);
+			if(p>.64&&p<.94){var ck=a(.8,.06);
+				if(ck>0&&ck<1){c.strokeStyle=L;c.lineWidth=2;c.globalAlpha=1-ck;c.beginPath();c.arc(tx,ty,6+ck*22,0,TAU);c.stroke();c.globalAlpha=1;}
+				c.fillStyle=W;c.beginPath();c.moveTo(px,py);c.lineTo(px,py+16);c.lineTo(px+4.5,py+12);c.lineTo(px+11,py+12);c.closePath();c.fill();}
+			var f=a(.92,.08);if(f>0){c.globalAlpha=f;c.fillStyle=K;c.fillRect(x0+1,top+1,bw-2,bh-24);c.globalAlpha=1;}
+		}
+
+		// ---------- Render one frame ----------
+		let width = 0;
+		let height = 0;
+
+		const render = (t: number) => {
+			if (!width || !height) return;
+			ctx.clearRect(0, 0, width, height);
+			build(ctx, width, height, t);
+		};
+
+		// ---------- Size the canvas for sharp lines on retina screens ----------
+		let stillFrame = false; // true in reduced-motion mode
+
+		const resize = () => {
+			const rect = card.getBoundingClientRect();
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			width = rect.width;
+			height = rect.height;
+			canvas.width = Math.round(width * dpr);
+			canvas.height = Math.round(height * dpr);
+			// Draw in CSS pixels; the transform scales to device pixels
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			if (stillFrame) render(6); // resizing clears the canvas, so redraw
+		};
+
+		new ResizeObserver(resize).observe(card);
+
+		// ---------- Motion vs. reduced motion ----------
+		const mm = gsap.matchMedia();
+
+		mm.add(
+			{
+				motion: '(prefers-reduced-motion: no-preference)',
+				reduce: '(prefers-reduced-motion: reduce)',
+			},
+			(context) => {
+				if (context.conditions?.reduce) {
+					// One still frame, no loop
+					stillFrame = true;
+					render(6);
+					return () => {
+						stillFrame = false;
+					};
+				}
+
+				// Animated loop on GSAP's ticker, only while the card is on screen
+				const start = performance.now();
+				const tick = () => render((performance.now() - start) / 1000);
+
+				const observer = new IntersectionObserver(([entry]) => {
+					if (entry.isIntersecting) gsap.ticker.add(tick);
+					else gsap.ticker.remove(tick);
+				});
+				observer.observe(card);
+
+				// Runs when the media query stops matching (e.g. OS setting changed)
+				return () => {
+					observer.disconnect();
+					gsap.ticker.remove(tick);
+				};
+			},
+		);
+	}
+</script>
