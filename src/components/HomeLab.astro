@@ -1,0 +1,157 @@
+---
+// "From the Lab": three motion experiments with live canvas previews.
+// `fx` must match an effect name in src/scripts/lab-fx.ts.
+
+interface LabItem {
+	fx: string;
+	category: string;
+	title: string;
+	text: string;
+}
+
+const items: LabItem[] = [
+	{
+		fx: 'physics',
+		category: 'Interaction',
+		title: 'Physics Skill Pills',
+		text: 'Skill tags that fall, collide and can be thrown.',
+	},
+	{
+		fx: 'particles',
+		category: 'Text',
+		title: 'Particle Text',
+		text: 'Headlines made of particles that scatter and reform.',
+	},
+	{
+		fx: 'stack',
+		category: 'Scroll',
+		title: 'Sticky Stacking Cards',
+		text: 'Cards that pile on top of each other as you scroll.',
+	},
+];
+---
+
+<section class="section u-bg-lightgray lab">
+	<div class="container">
+		<div class="lab_heading">
+			<p class="eyebrow lab_eyebrow">From the Lab</p>
+			<h2 class="h2 lab_title">Motion I build by hand.</h2>
+			<p class="p-lg lab_intro">
+				The Lab is where I try ideas before they go on client sites. Move your
+				cursor over a preview.
+			</p>
+			<!-- TODO: add a "See every piece" button linking to /lab when the Lab page exists. -->
+		</div>
+
+		<ul class="lab_grid" role="list">
+			{
+				items.map((item) => (
+					<li>
+						{/* TODO: make this card a link to /lab (or its Lab entry) later. */}
+						<div class="lab_card">
+							<div class="lab_preview">
+								<canvas class="lab_canvas" data-lb-fx={item.fx} aria-hidden="true" />
+							</div>
+							<div class="lab_body">
+								<p class="eyebrow lab_category">{item.category}</p>
+								<h3 class="h5 lab_card-title">{item.title}</h3>
+								<p class="p-sm">{item.text}</p>
+							</div>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	/* ---------- Heading block ---------- */
+	.lab_heading {
+		max-width: 58.33%;
+		margin-bottom: 48px;
+	}
+
+	.lab_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.lab_title {
+		margin-bottom: 0.2em;
+	}
+
+	.lab_intro {
+		color: var(--color-mid-gray-2);
+	}
+
+	/* ---------- Grid ---------- */
+	.lab_grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	/* ---------- Card ---------- */
+	.lab_card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		border: 1px solid var(--color-mid-gray-1);
+		border-radius: var(--radius);
+		background-color: var(--color-white);
+	}
+
+	.lab_preview {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background-color: var(--color-black);
+	}
+
+	.lab_canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.lab_body {
+		padding: var(--card-padding);
+	}
+
+	.lab_category {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.lab_card-title {
+		margin: 0 0 14px;
+	}
+
+	/* ---------- Breakpoints ---------- */
+	@media (max-width: 991px) {
+		.lab_heading {
+			max-width: none;
+		}
+
+		.lab_grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 767px) {
+		.lab_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	// Same shared module as the hero: canvases already set up are skipped,
+	// and one loop draws them all.
+	import { initLabCanvases } from '../scripts/lab-fx';
+
+	initLabCanvases();
+</script>
