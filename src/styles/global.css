@@ -164,10 +164,15 @@ a {
 h1,
 .h1,
 h2,
+.h2,
 h3,
+.h3,
 h4,
+.h4,
 h5,
-h6 {
+.h5,
+h6,
+.h6 {
 	font-weight: 400;
 	text-wrap: balance;
 }
@@ -187,33 +192,38 @@ h1,
 	letter-spacing: -0.02em;
 }
 
-h2 {
+h2,
+.h2 {
 	font-size: var(--h2-size);
 	line-height: 0.98;
 	letter-spacing: -0.04em;
 }
 
-h3 {
+h3,
+.h3 {
 	font-size: var(--h3-size);
 	line-height: 1;
 	letter-spacing: -0.03em;
 }
 
-h4 {
+h4,
+.h4 {
 	font-size: var(--h4-size);
 	font-weight: 500;
 	line-height: 1.1;
 	letter-spacing: -0.02em;
 }
 
-h5 {
+h5,
+.h5 {
 	font-size: var(--h5-size);
 	font-weight: 500;
 	line-height: 1.2;
 	letter-spacing: -0.01em;
 }
 
-h6 {
+h6,
+.h6 {
 	font-size: var(--h6-size);
 	font-weight: 500;
 	line-height: 1.3;

@@ -1,0 +1,176 @@
+---
+// "What I do": four service cards.
+// A card with an `href` renders as a link with a CTA label;
+// a card without one renders as a plain <div> with no CTA and no hover.
+
+interface Service {
+	title: string;
+	text: string;
+	cta?: string;
+	href?: string;
+}
+
+const services: Service[] = [
+	{
+		title: 'Webflow builds',
+		text: 'Figma to Webflow on the MAST framework: variables, components, slots and a CMS the client can run on their own.',
+		cta: 'How I build',
+		href: '/process',
+	},
+	{
+		// TODO: link to /lab (CTA + href) once the Lab page exists.
+		title: 'Motion',
+		text: 'GSAP, ScrollTrigger and Canvas, written by hand, and only where it helps the page tell its story.',
+	},
+	{
+		title: 'Site speed',
+		text: 'Compressed media, deferred scripts and a clean build, tested page by page on real phones.',
+		cta: 'How I make sites fast',
+		href: '/site-speed',
+	},
+	{
+		title: 'SEO',
+		text: 'Meta data, schema, CMS SEO fields and redirects, set up while I build, not after launch.',
+		cta: 'My SEO setup',
+		href: '/seo',
+	},
+];
+---
+
+<section class="section services">
+	<div class="container">
+		<div class="services_heading">
+			<p class="eyebrow services_eyebrow">What I do</p>
+			<h2 class="h2">Four things I take care of on every build.</h2>
+		</div>
+
+		<ul class="services_grid" role="list">
+			{
+				services.map((service, index) => {
+					// "01", "02", …
+					const number = String(index + 1).padStart(2, '0');
+					// Render as <a> when there's a link, <div> when there isn't
+					const Card = service.href ? 'a' : 'div';
+
+					return (
+						<li>
+							<Card
+								class="services_card"
+								href={service.href}
+								data-service-card={service.href ? '' : undefined}
+							>
+								<p class="eyebrow services_number">{number}</p>
+								<h3 class="h4 services_title">{service.title}</h3>
+								<p class="p-sm services_text">{service.text}</p>
+								{service.cta && (
+									<span class="eyebrow services_cta u-link-underline" data-service-cta>
+										{service.cta}
+									</span>
+								)}
+							</Card>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	/* ---------- Heading block ---------- */
+	.services_heading {
+		max-width: 66.67%;
+		margin-bottom: 48px;
+	}
+
+	.services_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	/* ---------- Grid ---------- */
+	.services_grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	/* ---------- Card ---------- */
+	.services_card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: var(--card-padding);
+		border: 1px solid var(--color-mid-gray-1);
+		border-radius: var(--radius);
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.services_number {
+		margin-bottom: 1.5em;
+		color: var(--color-mid-gray-2);
+	}
+
+	.services_title {
+		margin: 0 0 16px;
+	}
+
+	.services_text {
+		/* 14px gap also keeps the CTA at least 12px below the text */
+		margin-bottom: 14px;
+		line-height: 1.5;
+	}
+
+	/* ---------- CTA label ---------- */
+	/* .u-link-underline (global.css) draws the line; here it reacts to the
+	   whole card, not just the label. The script sets which side it grows from. */
+	.services_cta {
+		align-self: flex-start;
+		margin-top: auto;
+	}
+
+	.services_card:hover .services_cta,
+	.services_card:focus-visible .services_cta {
+		background-size: 100% 1px;
+	}
+
+	/* ---------- Breakpoints ---------- */
+	@media (max-width: 991px) {
+		.services_heading {
+			max-width: none;
+		}
+
+		.services_grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 767px) {
+		.services_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	// Anchor the underline on the side the mouse is on: on enter it grows
+	// from that side, on leave it shrinks back toward that side.
+	// Only background-size is animated, so switching the anchor is instant.
+	const cards = document.querySelectorAll<HTMLElement>('[data-service-card]');
+
+	cards.forEach((card) => {
+		const cta = card.querySelector<HTMLElement>('[data-service-cta]');
+		if (!cta) return;
+
+		const setSide = (event: MouseEvent) => {
+			const rect = card.getBoundingClientRect();
+			const fromLeft = event.clientX < rect.left + rect.width / 2;
+			cta.style.backgroundPosition = fromLeft ? '0 100%' : '100% 100%';
+		};
+
+		card.addEventListener('mouseenter', setSide);
+		card.addEventListener('mouseleave', setSide);
+	});
+</script>
