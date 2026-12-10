@@ -1,0 +1,314 @@
+---
+import { email, hireMeLink, navLinks, pageLinks } from '../data/site';
+
+// "/seo/" and "/seo" should both count as the SEO page
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => currentPath === href;
+---
+
+<header class="header u-mode-dark">
+	<div class="container header_inner">
+		<a href="/" class="header_logo" aria-label="kulwant. — home">
+			<svg viewBox="0 0 40 40" aria-hidden="true">
+				<g fill="currentColor">
+					<ellipse cx="20" cy="9" rx="6" ry="9"></ellipse>
+					<ellipse cx="20" cy="31" rx="6" ry="9"></ellipse>
+					<ellipse cx="9" cy="20" rx="9" ry="6"></ellipse>
+					<ellipse cx="31" cy="20" rx="9" ry="6"></ellipse>
+					<circle cx="20" cy="20" r="6"></circle>
+				</g>
+			</svg>
+			<span>kulwant.</span>
+		</a>
+
+		<nav class="header_nav" aria-label="Main">
+			<ul class="header_list" role="list">
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class="header_link u-link-underline"
+								aria-current={isCurrent(link.href) ? 'page' : undefined}
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="header_actions">
+			<a
+				href={hireMeLink.href}
+				class="header_button is-hire"
+				aria-current={isCurrent(hireMeLink.href) ? 'page' : undefined}
+			>
+				{hireMeLink.label}
+			</a>
+			<button
+				type="button"
+				class="header_button is-menu"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				data-menu-button
+			>
+				Menu
+			</button>
+		</div>
+	</div>
+</header>
+
+<!-- Sibling of <header> so its z-index (99) sits just under the bar (100) -->
+<div id="mobile-menu" class="menu u-mode-dark" data-menu>
+	<nav class="container menu_inner" aria-label="Mobile">
+		<ul class="menu_list" role="list">
+			{
+				pageLinks.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							class="menu_link"
+							aria-current={isCurrent(link.href) ? 'page' : undefined}
+						>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<a href={`mailto:${email}`} class="menu_email">{email}</a>
+	</nav>
+</div>
+
+<style>
+	/* ---------- Bar ---------- */
+	.header {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background-color: var(--bg);
+		color: var(--text);
+	}
+
+	.header_inner {
+		height: var(--header-height);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--gap-md);
+	}
+
+	/* ---------- Logo ---------- */
+	.header_logo {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--gap-xs);
+		font-size: 1.75rem;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.01em;
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.header_logo svg {
+		width: 2.125rem;
+		height: 2.125rem;
+		flex-shrink: 0;
+		color: var(--accent);
+	}
+
+	/* ---------- Nav ---------- */
+	.header_list {
+		display: flex;
+		gap: var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.header_link {
+		display: inline-block;
+		padding: 4px 0;
+		font-size: 0.875rem;
+		line-height: 1.3;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--text);
+	}
+
+	/* ---------- Buttons (Hire me + Menu) ---------- */
+	.header_actions {
+		display: flex;
+		align-items: center;
+		gap: var(--gap-sm);
+	}
+
+	.header_button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 52px;
+		padding: 0 1.625em;
+		border: 1px solid var(--text-muted);
+		border-radius: var(--radius);
+		background-color: transparent;
+		color: var(--text);
+		font-size: 0.875rem;
+		line-height: 1;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color 0.25s ease,
+			border-color 0.25s ease,
+			color 0.25s ease;
+	}
+
+	.header_button:hover {
+		background-color: var(--accent);
+		border-color: var(--accent);
+		color: var(--color-black);
+	}
+
+	.header_button.is-menu {
+		display: none;
+	}
+
+	/* ---------- Mobile menu panel ---------- */
+	.menu {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 99;
+		padding-top: var(--header-height);
+		overflow-y: auto;
+		background-color: var(--bg);
+		color: var(--text);
+		transform: translateY(-100%);
+		/* Hidden when closed, so its links can't be tabbed to.
+		   visibility waits until the slide-up has finished. */
+		visibility: hidden;
+		transition:
+			transform 0.5s var(--ease-in-out-menu),
+			visibility 0s linear 0.5s;
+	}
+
+	.menu.is-open {
+		transform: translateY(0);
+		visibility: visible;
+		transition:
+			transform 0.5s var(--ease-in-out-menu),
+			visibility 0s;
+	}
+
+	.menu_inner {
+		padding-block: var(--gap-lg);
+	}
+
+	.menu_list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-xs);
+		padding: 0;
+		list-style: none;
+	}
+
+	.menu_link {
+		font-size: var(--h1-size);
+		line-height: 1;
+		letter-spacing: -0.05em;
+		text-transform: lowercase;
+		color: var(--text);
+		text-decoration: none;
+		transition: color 0.25s ease;
+	}
+
+	.menu_link:hover,
+	.menu_link[aria-current='page'] {
+		color: var(--accent);
+	}
+
+	.menu_email {
+		display: block;
+		margin-top: var(--gap-lg);
+		padding-top: var(--gap-md);
+		border-top: 1px solid var(--border);
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.menu,
+		.menu.is-open {
+			transition: none;
+		}
+	}
+
+	/* ---------- Breakpoints ---------- */
+	@media (max-width: 991px) {
+		.header_nav {
+			display: none;
+		}
+
+		.header_button.is-menu {
+			display: inline-flex;
+		}
+
+		.menu {
+			display: block;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.header_button {
+			height: 44px;
+			padding: 0 0.875rem;
+		}
+	}
+
+	@media (max-width: 479px) {
+		.header_button.is-hire {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+	const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+	if (button && menu) {
+		const setOpen = (open: boolean) => {
+			button.setAttribute('aria-expanded', String(open));
+			button.textContent = open ? 'Close' : 'Menu';
+			menu.classList.toggle('is-open', open);
+			// Lock page scroll behind the open menu
+			document.documentElement.style.overflow = open ? 'hidden' : '';
+		};
+
+		const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+		button.addEventListener('click', () => setOpen(!isOpen()));
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && isOpen()) {
+				setOpen(false);
+				button.focus();
+			}
+		});
+
+		// Close after choosing a link (matters for same-page links)
+		menu.addEventListener('click', (event) => {
+			if ((event.target as HTMLElement).closest('a')) setOpen(false);
+		});
+
+		// If the window grows past the tablet breakpoint, close the menu
+		const desktop = window.matchMedia('(min-width: 992px)');
+		desktop.addEventListener('change', (event) => {
+			if (event.matches) setOpen(false);
+		});
+	}
+</script>

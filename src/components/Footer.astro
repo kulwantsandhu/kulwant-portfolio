@@ -1,0 +1,301 @@
+---
+import { email, hireMeLink, linkedinUrl, pageLinks } from '../data/site';
+
+// Split "Let's talk" into single characters at build time, so the browser
+// receives ready-made spans for GSAP to animate. Spaces become non-breaking
+// spaces, because an inline-block span holding only a normal space collapses.
+const talkText = "Let's talk";
+const talkChars = [...talkText].map((char) => (char === ' ' ? ' ' : char));
+
+// Year at build time; it updates on each deploy.
+const year = new Date().getFullYear();
+---
+
+<footer class="footer u-mode-dark">
+	<!-- 1. CTA band -->
+	<div class="footer_cta">
+		<div class="container footer_cta-inner">
+			<p class="footer_lead">Hiring, or have a project?</p>
+			<a href={hireMeLink.href} class="footer_talk" aria-label={talkText} data-talk>
+				<span class="footer_talk-line" aria-hidden="true">
+					{talkChars.map((char) => <span class="footer_talk-char">{char}</span>)}
+				</span>
+			</a>
+			<a href={`mailto:${email}`} class="footer_email">{email}</a>
+		</div>
+	</div>
+
+	<!-- 2. Link grid -->
+	<div class="container footer_grid">
+		<div>
+			<h2 class="footer_heading">Pages</h2>
+			<ul class="footer_list" role="list">
+				{
+					pageLinks.map((link) => (
+						<li>
+							<a href={link.href} class="footer_link u-link-underline">
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div>
+			<h2 class="footer_heading">Elsewhere</h2>
+			<ul class="footer_list" role="list">
+				<li>
+					<a
+						href={linkedinUrl}
+						class="footer_link u-link-underline"
+						target="_blank"
+						rel="noopener"
+					>
+						LinkedIn
+					</a>
+				</li>
+				<li>
+					<a href={`mailto:${email}`} class="footer_link u-link-underline">Email</a>
+				</li>
+			</ul>
+		</div>
+
+		<div>
+			<h2 class="footer_heading">About</h2>
+			<p class="footer_about">
+				Webflow developer. I build sites on a clean MAST structure and write the
+				motion by hand with GSAP. Open to full-time roles and project work.
+			</p>
+		</div>
+	</div>
+
+	<!-- 3. Big word (decorative) -->
+	<p class="footer_word" aria-hidden="true">Kulwant Singh</p>
+
+	<!-- 4. Bottom bar -->
+	<div class="container footer_bottom">
+		<p>© {year} Kulwant Singh</p>
+		<p>Built with Astro</p>
+		<a href="#top" class="u-link-underline">Back to top</a>
+	</div>
+</footer>
+
+<!-- 5. Fixed back-to-top button -->
+<a href="#top" class="back-to-top" aria-label="Back to top" data-back-to-top>
+	<span aria-hidden="true">↑</span>
+</a>
+
+<style>
+	.footer {
+		--bg: var(--color-footer);
+		background-color: var(--bg);
+		color: var(--text);
+	}
+
+	/* ---------- 1. CTA band ---------- */
+	.footer_cta {
+		/* Local theme: lime band, black text, black focus outline */
+		--bg: var(--color-lime);
+		--text: var(--color-black);
+		--accent: var(--color-black);
+		padding-block: var(--section-padding);
+		background-color: var(--bg);
+		color: var(--text);
+	}
+
+	.footer_cta-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--gap-md);
+	}
+
+	.footer_lead {
+		font-size: 0.875rem;
+	}
+
+	.footer_talk {
+		/* 48px at 320px screens → 160px at 1300px */
+		font-size: clamp(3rem, 0.7143rem + 11.4286vw, 10rem);
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: -0.06em;
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	/* Clips the letters while they rise in from below */
+	.footer_talk-line {
+		display: block;
+		overflow: hidden;
+	}
+
+	.footer_talk-char {
+		display: inline-block;
+	}
+
+	.footer_email {
+		display: inline-block;
+		padding: 0.875em 1.625em;
+		background-color: var(--color-black);
+		color: var(--color-lime);
+		font-size: 0.875rem;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	/* ---------- 2. Link grid ---------- */
+	.footer_grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1.6fr;
+		gap: var(--gap-md);
+		padding-block: var(--section-padding);
+	}
+
+	.footer_heading {
+		margin-bottom: var(--gap-sm);
+		font-size: 1.25rem;
+		line-height: 1.3;
+		letter-spacing: normal;
+		color: var(--text);
+	}
+
+	.footer_list {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--gap-xs);
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer_link {
+		padding: 2px 0;
+		color: var(--color-mid-gray-2);
+	}
+
+	.footer_link:hover {
+		color: var(--text);
+	}
+
+	.footer_about {
+		max-width: 36ch;
+		color: var(--text-muted);
+	}
+
+	/* ---------- 3. Big word ---------- */
+	.footer_word {
+		padding-top: var(--gap-lg);
+		overflow: hidden;
+		/* Monospace: 13 characters fill ~95% of the screen width at this size */
+		font-size: 13.5vw;
+		line-height: 0.8;
+		letter-spacing: -0.05em;
+		text-align: center;
+		text-transform: uppercase;
+		white-space: nowrap;
+		color: var(--color-dark-gray);
+		user-select: none;
+	}
+
+	/* ---------- 4. Bottom bar ---------- */
+	.footer_bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--gap-xs) var(--gap-md);
+		padding-block: var(--gap-md);
+		font-size: 0.875rem;
+		color: var(--text-muted);
+	}
+
+	/* ---------- 5. Back-to-top button ---------- */
+	.back-to-top {
+		position: fixed;
+		right: 20px;
+		bottom: 76px;
+		z-index: 90;
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		border: 1px solid var(--color-lime);
+		background-color: var(--color-black);
+		color: var(--color-lime);
+		font-size: 1.25rem;
+		text-decoration: none;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 0.3s ease,
+			visibility 0s linear 0.3s;
+	}
+
+	.back-to-top.is-visible {
+		opacity: 1;
+		visibility: visible;
+		transition:
+			opacity 0.3s ease,
+			visibility 0s;
+	}
+
+	/* ---------- Breakpoints ---------- */
+	@media (max-width: 767px) {
+		.footer_grid {
+			grid-template-columns: 1fr;
+			gap: var(--gap-lg);
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	// "Let's talk" letters rise in once when the CTA scrolls into view.
+	// Only for users who haven't asked for reduced motion.
+	const mm = gsap.matchMedia();
+
+	mm.add('(prefers-reduced-motion: no-preference)', () => {
+		gsap.from('.footer_talk-char', {
+			yPercent: 110,
+			duration: 1,
+			ease: 'expo.out',
+			stagger: 0.04,
+			scrollTrigger: {
+				trigger: '[data-talk]',
+				start: 'top 85%',
+				once: true,
+			},
+		});
+	});
+
+	// Show the back-to-top button after 600px of scrolling.
+	// The smooth scroll itself comes from CSS (scroll-behavior in global.css).
+	const backToTop = document.querySelector<HTMLElement>('[data-back-to-top]');
+
+	if (backToTop) {
+		let ticking = false;
+
+		const update = () => {
+			backToTop.classList.toggle('is-visible', window.scrollY > 600);
+			ticking = false;
+		};
+
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(update);
+				}
+			},
+			{ passive: true },
+		);
+
+		update();
+	}
+</script>
