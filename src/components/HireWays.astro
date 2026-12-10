@@ -1,0 +1,96 @@
+---
+// /hire-me: "Two ways to work together" (full-time vs. projects).
+import SectionHeading from './SectionHeading.astro';
+
+interface Way {
+	label: string;
+	title: string;
+	text: string;
+	button: string;
+	href: string;
+	secondary?: boolean;
+}
+
+const ways: Way[] = [
+	{
+		label: 'Full-time',
+		title: 'Join your team',
+		text: 'A remote Webflow developer who works inside your process: design handoff to launch, clean MAST classes, CMS, and motion where it helps. Comfortable with async work, reviews and clear handovers.',
+		button: 'Talk about a role',
+		href: '#hire-form',
+	},
+	{
+		label: 'Projects',
+		title: 'Build or fix a site',
+		text: 'New builds, redesigns, animation work or speed fixes. You get a clear plan, a fixed scope and a site your team can edit without calling me.',
+		button: 'Start a project',
+		href: '#hire-form',
+		secondary: true,
+	},
+];
+---
+
+<section class="section u-bg-lightgray">
+	<div class="container">
+		<SectionHeading
+			eyebrow="Two ways to work together"
+			title="Full-time on your team, or project by project."
+		/>
+
+		<ul class="ways_grid" role="list">
+			{
+				ways.map((way) => (
+					<li class="card ways_card">
+						<div class="card-body">
+							<p class="eyebrow ways_label">{way.label}</p>
+							<h3 class="h3 ways_title">{way.title}</h3>
+							<p class="p-sm ways_text">{way.text}</p>
+							<a
+								href={way.href}
+								class:list={['button', 'ways_button', { 'is-secondary': way.secondary }]}
+							>
+								{way.button}
+							</a>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.ways_grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.ways_card {
+		background-color: var(--color-white);
+	}
+
+	.ways_label {
+		margin-bottom: 1.5em;
+	}
+
+	.ways_title {
+		margin: 0 0 0.3em;
+	}
+
+	.ways_text {
+		margin-bottom: 14px;
+	}
+
+	.ways_button {
+		margin-top: auto;
+	}
+
+	@media (max-width: 991px) {
+		.ways_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

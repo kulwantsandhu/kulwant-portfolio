@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HireContact from '../components/HireContact.astro';
+import HireWays from '../components/HireWays.astro';
+import HireForm from '../components/HireForm.astro';
+import HireBook from '../components/HireBook.astro';
+import HireSteps from '../components/HireSteps.astro';
+---
+
+<Layout
+	title="Hire a Webflow developer | Kulwant Singh"
+	description="Hire Kulwant Singh, a Webflow developer for full-time remote roles or freelance projects. Send a brief, book a call or email directly."
+	schemaType="ContactPage"
+>
+	<PageHero
+		eyebrow="Hire me"
+		title="Let's build something good together."
+		lead="Hiring a Webflow developer for your team, or have a project in mind? Send a message, book a call or email me. I reply within a day."
+		note="Open to full-time remote roles and freelance projects. Available now."
+	/>
+	<HireContact />
+	<HireWays />
+	<HireForm />
+	<HireBook />
+	<HireSteps />
+	{/* No closing CTA here: this page is the CTA. */}
+</Layout>

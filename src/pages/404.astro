@@ -1,0 +1,19 @@
+---
+// Shown for any URL that doesn't exist (Netlify serves dist/404.html).
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Layout
+	title="Page not found | Kulwant Singh"
+	description="This page does not exist. The link may be old or mistyped."
+	noindex
+>
+	<PageHero
+		eyebrow="404"
+		title="This page does not exist."
+		lead="The link may be old or mistyped."
+		primary={{ label: 'Go to the home page', href: '/' }}
+		secondary={{ label: 'Hire me', href: '/hire-me' }}
+	/>
+</Layout>

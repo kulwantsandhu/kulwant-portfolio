@@ -1,5 +1,5 @@
 ---
-import { email, hireMeLink, navLinks, pageLinks } from '../data/site';
+import { EMAIL, hireMeLink, navLinks, pageLinks } from '../data/site';
 
 // "/seo/" and "/seo" should both count as the SEO page
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -8,7 +8,7 @@ const isCurrent = (href: string) => currentPath === href;
 
 <header class="header u-mode-dark">
 	<div class="container header_inner">
-		<a href="/" class="header_logo" aria-label="kulwant. — home">
+		<a href="/" class="header_logo" aria-label="Kulwant Singh, home">
 			<svg viewBox="0 0 40 40" aria-hidden="true">
 				<g fill="currentColor">
 					<ellipse cx="20" cy="9" rx="6" ry="9"></ellipse>
@@ -78,7 +78,7 @@ const isCurrent = (href: string) => currentPath === href;
 				))
 			}
 		</ul>
-		<a href={`mailto:${email}`} class="menu_email">{email}</a>
+		<a href={`mailto:${EMAIL}`} class="menu_email">{EMAIL}</a>
 	</nav>
 </div>
 
@@ -118,6 +118,20 @@ const isCurrent = (href: string) => currentPath === href;
 		height: 2.125rem;
 		flex-shrink: 0;
 		color: var(--accent);
+		transform-origin: center;
+		animation: logo-spin 14s linear infinite;
+	}
+
+	@keyframes logo-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.header_logo svg {
+			animation: none;
+		}
 	}
 
 	/* ---------- Nav ---------- */
@@ -281,34 +295,42 @@ const isCurrent = (href: string) => currentPath === href;
 	const menu = document.querySelector<HTMLElement>('[data-menu]');
 
 	if (button && menu) {
-		const setOpen = (open: boolean) => {
+		const firstLink = menu.querySelector<HTMLAnchorElement>('a');
+
+		const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+		// moveFocus: on open, focus the first menu link; on close, return
+		// focus to the Menu button (skipped when the button is hidden on desktop)
+		const setOpen = (open: boolean, moveFocus = true) => {
 			button.setAttribute('aria-expanded', String(open));
 			button.textContent = open ? 'Close' : 'Menu';
 			menu.classList.toggle('is-open', open);
 			// Lock page scroll behind the open menu
 			document.documentElement.style.overflow = open ? 'hidden' : '';
-		};
 
-		const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+			if (!moveFocus) return;
+			// The panel becomes visible at once (visibility has no delay when
+			// opening), so its links can take focus straight away
+			if (open) firstLink?.focus();
+			else button.focus();
+		};
 
 		button.addEventListener('click', () => setOpen(!isOpen()));
 
 		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && isOpen()) {
-				setOpen(false);
-				button.focus();
-			}
+			if (event.key === 'Escape' && isOpen()) setOpen(false);
 		});
 
-		// Close after choosing a link (matters for same-page links)
+		// Clicking a menu link closes the menu (matters for same-page links)
 		menu.addEventListener('click', (event) => {
 			if ((event.target as HTMLElement).closest('a')) setOpen(false);
 		});
 
-		// If the window grows past the tablet breakpoint, close the menu
+		// If the window grows past the tablet breakpoint, close the menu.
+		// No focus move: the Menu button is hidden on desktop.
 		const desktop = window.matchMedia('(min-width: 992px)');
 		desktop.addEventListener('change', (event) => {
-			if (event.matches) setOpen(false);
+			if (event.matches && isOpen()) setOpen(false, false);
 		});
 	}
 </script>

@@ -1,5 +1,5 @@
 ---
-import { email, hireMeLink, linkedinUrl, pageLinks } from '../data/site';
+import { EMAIL, LINKEDIN, hireMeLink, pageLinks } from '../data/site';
 
 // Split "Let's talk" into single characters at build time, so the browser
 // receives ready-made spans for GSAP to animate. Spaces become non-breaking
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
 					{talkChars.map((char) => <span class="footer_talk-char">{char}</span>)}
 				</span>
 			</a>
-			<a href={`mailto:${email}`} class="footer_email">{email}</a>
+			<a href={`mailto:${EMAIL}`} class="footer_email">{EMAIL}</a>
 		</div>
 	</div>
 
@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
 			<ul class="footer_list" role="list">
 				<li>
 					<a
-						href={linkedinUrl}
+						href={LINKEDIN}
 						class="footer_link u-link-underline"
 						target="_blank"
 						rel="noopener"
@@ -56,7 +56,7 @@ const year = new Date().getFullYear();
 					</a>
 				</li>
 				<li>
-					<a href={`mailto:${email}`} class="footer_link u-link-underline">Email</a>
+					<a href={`mailto:${EMAIL}`} class="footer_link u-link-underline">Email</a>
 				</li>
 			</ul>
 		</div>

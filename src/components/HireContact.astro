@@ -1,0 +1,178 @@
+---
+// /hire-me: three ways to get in touch (copy email, book a call, LinkedIn).
+import { EMAIL, LINKEDIN } from '../data/site';
+
+interface LinkCard {
+	eyebrow: string;
+	title: string;
+	text: string;
+	cta: string;
+	href: string;
+	external?: boolean;
+}
+
+const linkCards: LinkCard[] = [
+	{
+		eyebrow: 'Book a call',
+		title: 'Pick a time that suits you',
+		text: 'A free 30 minute intro call.',
+		cta: 'Read more',
+		href: '#hire-book',
+	},
+	{
+		eyebrow: 'LinkedIn',
+		title: 'Connect or send a message',
+		text: 'See my background and recommendations.',
+		cta: 'Visit site',
+		href: LINKEDIN,
+		external: true,
+	},
+];
+---
+
+<section class="section">
+	<div class="container">
+		<ul class="contact_grid" role="list">
+			<!-- Email: the "Click to copy" text is the real <button>; its ::after
+			     covers the whole card, so the full card is clickable. (A heading
+			     isn't allowed inside a <button>, so the card itself can't be one.) -->
+			<li class="card contact_card is-copy" data-copy-card>
+				<div class="card-body">
+					<p class="eyebrow contact_eyebrow">Email</p>
+					<h2 class="h5 contact_title">{EMAIL}</h2>
+					<button type="button" class="p-sm contact_text contact_copy" data-copy-email={EMAIL}>
+						Click to copy the address
+					</button>
+					<span class="u-visually-hidden" role="status" aria-live="polite" data-copy-status
+					></span>
+				</div>
+			</li>
+
+			{
+				linkCards.map((card) => (
+					<li>
+						<a
+							href={card.href}
+							class="card is-link contact_card"
+							data-hover-card
+							target={card.external ? '_blank' : undefined}
+							rel={card.external ? 'noopener' : undefined}
+						>
+							<div class="card-body">
+								<p class="eyebrow contact_eyebrow">{card.eyebrow}</p>
+								<h2 class="h5 contact_title">{card.title}</h2>
+								<p class="p-sm contact_text">{card.text}</p>
+								<span class="eyebrow card-cta u-link-underline contact_cta" data-hover-line>
+									{card.cta}
+								</span>
+							</div>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.contact_grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 32px var(--gap-lg);
+		padding: 0;
+		list-style: none;
+	}
+
+	.contact_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.contact_title {
+		margin: 0 0 14px;
+		/* Long email addresses wrap instead of overflowing the card */
+		overflow-wrap: anywhere;
+	}
+
+	/* Pushed to the bottom of the card */
+	.contact_text {
+		margin-top: auto;
+		color: var(--color-mid-gray-2);
+	}
+
+	/* The CTA follows the text instead of taking the auto margin itself */
+	.contact_cta {
+		margin-top: 12px;
+	}
+
+	/* ---------- Copy-email card ---------- */
+	.contact_card.is-copy {
+		position: relative;
+		cursor: pointer;
+	}
+
+	.contact_copy {
+		padding: 0;
+		border: 0;
+		background: none;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	/* Stretch the button's click area over the whole card */
+	.contact_copy::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	/* Show the keyboard focus ring around the whole card */
+	.contact_copy:focus-visible {
+		outline: none;
+	}
+
+	.contact_copy:focus-visible::after {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 991px) {
+		.contact_grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	import { initHoverLines } from '../scripts/hover-line';
+
+	initHoverLines();
+
+	// Copy the email address; fall back to opening the mail app
+	const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+	const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+	if (button) {
+		const email = button.dataset.copyEmail ?? '';
+		const defaultText = button.textContent?.trim() ?? '';
+		let timer = 0;
+
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(email);
+			} catch {
+				// No clipboard access (old browser, http, or permission denied)
+				window.location.href = `mailto:${email}`;
+				return;
+			}
+
+			button.textContent = 'Copied to clipboard';
+			if (status) status.textContent = 'Email address copied to clipboard';
+
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => {
+				button.textContent = defaultText;
+				if (status) status.textContent = '';
+			}, 1800);
+		});
+	}
+</script>

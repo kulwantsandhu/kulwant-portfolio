@@ -6,16 +6,86 @@ import '@fontsource/ibm-plex-mono/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { LINKEDIN } from '../data/site';
 
 interface Props {
 	title?: string;
 	description?: string;
+	/** Share image path or URL; defaults to /og-default.png (1200×630) */
+	ogImage?: string;
+	/** schema.org type of this page, e.g. "ProfilePage", "ContactPage" */
+	schemaType?: string;
+	/** Ask search engines not to index this page (e.g. 404) */
+	noindex?: boolean;
 }
 
+const DEFAULT_OG_IMAGE = '/og-default.png';
+
 const {
-	title = 'Kulwant Sandhu',
-	description = 'Personal portfolio of Kulwant Sandhu.',
+	title = 'Kulwant Singh | Webflow developer',
+	description = 'Webflow developer building fast, easy-to-edit sites on the MAST framework, with hand-written GSAP motion. Open to full-time remote roles and freelance projects.',
+	ogImage = DEFAULT_OG_IMAGE,
+	schemaType = 'WebPage',
+	noindex = false,
 } = Astro.props;
+
+// ---------- Absolute URLs (from `site` in astro.config.mjs) ----------
+const site = Astro.site!; // set in astro.config.mjs
+const siteUrl = site.href.replace(/\/$/, ''); // "https://…" without trailing slash
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImageUrl = new URL(ogImage, site).href;
+const isDefaultOgImage = ogImage === DEFAULT_OG_IMAGE;
+
+// ---------- Schema (JSON-LD) ----------
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${siteUrl}/#website`,
+			url: `${siteUrl}/`,
+			name: 'Kulwant Singh, Webflow developer',
+			publisher: { '@id': `${siteUrl}/#person` },
+			inLanguage: 'en',
+		},
+		{
+			'@type': 'Person',
+			'@id': `${siteUrl}/#person`,
+			name: 'Kulwant Singh',
+			jobTitle: 'Webflow Developer',
+			url: `${siteUrl}/`,
+			sameAs: [LINKEDIN],
+			knowsAbout: [
+				'Webflow',
+				'MAST framework',
+				'Client-First',
+				'Webflow CMS',
+				'GSAP',
+				'JavaScript',
+				'Technical SEO',
+				'Core Web Vitals',
+			],
+		},
+		{
+			'@type': schemaType,
+			'@id': `${canonical}#webpage`,
+			url: canonical,
+			name: title,
+			description,
+			isPartOf: { '@id': `${siteUrl}/#website` },
+			author: { '@id': `${siteUrl}/#person` },
+			inLanguage: 'en',
+			primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+		},
+	],
+};
+
+// Escape "<" so text in the JSON can never close the <script> tag early
+const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
+
+// ---------- Google Analytics (production builds only) ----------
+const GA_ID = 'G-GG91RYG0PY';
+const isProd = import.meta.env.PROD;
 ---
 
 <!doctype html>
@@ -23,11 +93,62 @@ const {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
+
+		<!-- Icons -->
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+		<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="Kulwant Singh" />
+		<meta property="og:image" content={ogImageUrl} />
+		{
+			isDefaultOgImage && (
+				<>
+					<meta property="og:image:width" content="1200" />
+					<meta property="og:image:height" content="630" />
+				</>
+			)
+		}
+		<meta property="og:image:alt" content="Kulwant Singh, Webflow developer" />
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<!-- Schema -->
+		<script type="application/ld+json" set:html={schemaJson} />
+
+		<!-- Google Analytics 4: production only, so localhost visits aren't counted.
+		     is:inline keeps Astro from bundling these scripts. -->
+		{
+			isProd && (
+				<>
+					<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+					<script is:inline define:vars={{ GA_ID }}>
+						window.dataLayer = window.dataLayer || [];
+						function gtag() {
+							dataLayer.push(arguments);
+						}
+						gtag('js', new Date());
+						gtag('config', GA_ID);
+					</script>
+				</>
+			)
+		}
 	</head>
 	<body id="top">
 		<Header />

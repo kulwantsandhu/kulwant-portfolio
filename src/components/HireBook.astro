@@ -1,0 +1,115 @@
+---
+// /hire-me: "Book a call" with a Cal.com inline calendar.
+// The Cal.com script only loads when this section is about to scroll into view.
+import SectionHeading from './SectionHeading.astro';
+import { CAL_USERNAME } from '../data/site';
+
+const bookingUrl = `https://cal.com/${CAL_USERNAME}`;
+---
+
+<section id="hire-book" class="section u-bg-lightgray" data-cal-section>
+	<div class="container">
+		<SectionHeading
+			eyebrow="Book a call"
+			title="Pick a service and a time."
+			lead="Choose what you want to talk about, then a date and a time. You get a calendar invite straight away."
+		/>
+
+		<div class="book_frame">
+			<p class="p-sm book_loading" data-cal-loading>Loading calendar…</p>
+			<div id="hire-cal" class="book_embed" data-cal-link={CAL_USERNAME}></div>
+		</div>
+
+		<p class="p-sm book_fallback">
+			Calendar not loading?
+			<a href={bookingUrl} target="_blank" rel="noopener" class="u-link-underline book_fallback-link"
+				>Open my booking page</a
+			>
+		</p>
+	</div>
+</section>
+
+<style>
+	.book_frame {
+		position: relative;
+		width: 100%;
+		min-height: 640px;
+		border: 1px solid var(--color-mid-gray-1);
+		background-color: var(--color-white);
+	}
+
+	.book_loading {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		color: var(--color-mid-gray-2);
+	}
+
+	/* Above the loading text; the Cal.com iframe goes in here */
+	.book_embed {
+		position: relative;
+		width: 100%;
+		min-height: 640px;
+	}
+
+	.book_fallback {
+		margin-top: var(--gap-sm);
+	}
+
+	/* Always-visible underline, so it reads as a link in running text */
+	.book_fallback-link {
+		background-size: 100% 1px;
+	}
+</style>
+
+<script>
+	import { loadCalInline } from '../scripts/cal-embed';
+
+	const section = document.querySelector<HTMLElement>('[data-cal-section]');
+	const embed = document.querySelector<HTMLElement>('#hire-cal');
+	const loading = document.querySelector<HTMLElement>('[data-cal-loading]');
+
+	if (section && embed) {
+		// Hide our "Loading calendar…" text as soon as Cal.com adds its iframe.
+		// From then on Cal.com shows its own loading and error states inside the
+		// frame, and the fallback link under the embed stays visible.
+		const hideLoadingWhenIframeAppears = () => {
+			if (!loading) return;
+			const iframeObserver = new MutationObserver(() => {
+				// subtree: the iframe may sit inside a wrapper element Cal.com adds
+				if (embed.querySelector('iframe')) {
+					loading.hidden = true;
+					iframeObserver.disconnect();
+				}
+			});
+			iframeObserver.observe(embed, { childList: true, subtree: true });
+		};
+
+		const start = () => {
+			const brand = getComputedStyle(document.documentElement)
+				.getPropertyValue('--color-lime')
+				.trim();
+
+			hideLoadingWhenIframeAppears();
+			loadCalInline({
+				selector: '#hire-cal',
+				calLink: embed.dataset.calLink ?? '',
+				brand,
+			});
+		};
+
+		// Load the (heavy) Cal.com script only when the section is within
+		// 400px of the screen, and only once.
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					observer.disconnect();
+					start();
+				}
+			},
+			{ rootMargin: '400px' },
+		);
+		observer.observe(section);
+	}
+</script>

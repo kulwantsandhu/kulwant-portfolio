@@ -1,7 +1,8 @@
 // Shared site data used by Header and Footer.
 
-export const email = 'kulwantsandhu9@gmail.com';
-export const linkedinUrl = 'https://www.linkedin.com/in/kulwant-sandhu-869466208/';
+export const EMAIL = 'kulwantsandhu9@gmail.com';
+export const LINKEDIN = 'https://www.linkedin.com/in/kulwant-sandhu-869466208/';
+export const CAL_USERNAME = 'kulwant-singh'; // TODO: my real Cal.com username
 
 export interface NavLink {
 	label: string;

@@ -1,0 +1,36 @@
+---
+// /hire-me: "How it works"
+import SectionHeading from './SectionHeading.astro';
+import CardGrid, { type CardGridItem } from './CardGrid.astro';
+
+const steps = [
+	{
+		title: 'Intro call',
+		text: 'We talk about the role or the project and what a good result looks like.',
+	},
+	{
+		title: 'Plan',
+		text: 'I send a short plan with the scope, the timeline and how we will work.',
+	},
+	{
+		title: 'Build',
+		text: 'I build in Webflow on MAST and share progress every few days.',
+	},
+	{
+		title: 'Launch and handover',
+		text: 'We launch, test on every device, and I record a Loom walkthrough for your team.',
+	},
+];
+
+const items: CardGridItem[] = steps.map((step, index) => ({
+	...step,
+	eyebrow: String(index + 1).padStart(2, '0'),
+}));
+---
+
+<section class="section">
+	<div class="container">
+		<SectionHeading eyebrow="How it works" title="From first message to launch." />
+		<CardGrid items={items} columns={4} />
+	</div>
+</section>

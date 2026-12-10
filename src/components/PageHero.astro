@@ -1,6 +1,7 @@
 ---
 // Dark hero for inner pages: full-scale H1 + lead on the left,
-// two buttons aligned to the bottom on the right.
+// up to two buttons aligned to the bottom on the right (both optional),
+// and an optional lime note under the lead.
 
 interface HeroLink {
 	label: string;
@@ -11,11 +12,12 @@ interface Props {
 	eyebrow: string;
 	title: string;
 	lead: string;
-	primary: HeroLink;
-	secondary: HeroLink;
+	note?: string;
+	primary?: HeroLink;
+	secondary?: HeroLink;
 }
 
-const { eyebrow, title, lead, primary, secondary } = Astro.props;
+const { eyebrow, title, lead, note, primary, secondary } = Astro.props;
 ---
 
 <section class="section u-mode-dark page-hero">
@@ -24,11 +26,20 @@ const { eyebrow, title, lead, primary, secondary } = Astro.props;
 			<p class="eyebrow page-hero_eyebrow">{eyebrow}</p>
 			<h1 class="h1">{title}</h1>
 			<p class="p-lg page-hero_lead">{lead}</p>
+			{note && <p class="p-sm page-hero_note">{note}</p>}
 		</div>
-		<div class="page-hero_buttons">
-			<a href={primary.href} class="button">{primary.label}</a>
-			<a href={secondary.href} class="button is-secondary">{secondary.label}</a>
-		</div>
+		{
+			(primary || secondary) && (
+				<div class="page-hero_buttons">
+					{primary && <a href={primary.href} class="button">{primary.label}</a>}
+					{secondary && (
+						<a href={secondary.href} class="button is-secondary">
+							{secondary.label}
+						</a>
+					)}
+				</div>
+			)
+		}
 	</div>
 </section>
 
@@ -51,6 +62,11 @@ const { eyebrow, title, lead, primary, secondary } = Astro.props;
 
 	.page-hero_lead {
 		margin-top: 20px;
+	}
+
+	.page-hero_note {
+		margin-top: 20px;
+		color: var(--accent);
 	}
 
 	.page-hero_buttons {

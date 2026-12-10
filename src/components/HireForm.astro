@@ -1,0 +1,284 @@
+---
+// /hire-me: contact form (Netlify Forms), sent with fetch when JS is on.
+// Without JavaScript the browser posts the form normally and Netlify
+// shows its default thank-you page.
+import SplitLayout from './SplitLayout.astro';
+import { EMAIL } from '../data/site';
+
+const projectTypes = [
+	'New Webflow website',
+	'Animations and interactions',
+	'Speed optimisation',
+	'Full-time role',
+	'Something else',
+];
+
+const budgets = ['Not sure yet', 'Under $1,000', '$1,000 to $3,000', '$3,000 to $8,000', '$8,000+'];
+---
+
+<section id="hire-form" class="section">
+	<div class="container">
+		<SplitLayout left="41.67%" right="58.33%">
+			<div slot="left">
+				<p class="eyebrow form-intro_eyebrow">Send a message</p>
+				<h2 class="h2 form-intro_title">Tell me what you need.</h2>
+				<p class="p-lg form-intro_lead">
+					A few lines is enough. Say if it is a role or a project, and roughly when
+					you want to start.
+				</p>
+				<p class="p-sm form-intro_note">Remote, used to async work and clear handovers.</p>
+			</div>
+
+			<div slot="right">
+				<!-- Netlify finds this form in the built HTML at deploy time -->
+				<form
+					name="hire-me"
+					method="POST"
+					data-netlify="true"
+					netlify-honeypot="bot-field"
+					class="form"
+					data-hire-form
+				>
+					<input type="hidden" name="form-name" value="hire-me" />
+
+					<!-- Honeypot: hidden on screen, skipped by Tab. Bots fill it, people don't. -->
+					<p class="u-visually-hidden">
+						<label for="bot-field">Don't fill this out</label>
+						<input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off" />
+					</p>
+
+					<div class="form_row">
+						<div class="form_field">
+							<label for="hire-name" class="form_label">Your name</label>
+							<input
+								id="hire-name"
+								name="Name"
+								type="text"
+								class="form_input"
+								placeholder="Jane Smith"
+								autocomplete="name"
+								required
+							/>
+						</div>
+						<div class="form_field">
+							<label for="hire-email" class="form_label">Email</label>
+							<input
+								id="hire-email"
+								name="Email"
+								type="email"
+								class="form_input"
+								placeholder="jane@company.com"
+								autocomplete="email"
+								required
+							/>
+						</div>
+					</div>
+
+					<div class="form_row">
+						<div class="form_field">
+							<label for="hire-company" class="form_label">Company or website</label>
+							<input
+								id="hire-company"
+								name="Company"
+								type="text"
+								class="form_input"
+								placeholder="company.com"
+								autocomplete="organization"
+							/>
+						</div>
+						<div class="form_field">
+							<label for="hire-type" class="form_label">Project type</label>
+							<select id="hire-type" name="Project type" class="form_input form_select">
+								{projectTypes.map((type) => <option value={type}>{type}</option>)}
+							</select>
+						</div>
+					</div>
+
+					<div class="form_field">
+						<label for="hire-budget" class="form_label">Budget</label>
+						<select id="hire-budget" name="Budget" class="form_input form_select">
+							{budgets.map((budget) => <option value={budget}>{budget}</option>)}
+						</select>
+					</div>
+
+					<div class="form_field">
+						<label for="hire-message" class="form_label">Message</label>
+						<textarea
+							id="hire-message"
+							name="Message"
+							class="form_input form_textarea"
+							placeholder="What are you building, and when do you need it?"
+							maxlength="5000"
+							required></textarea>
+					</div>
+
+					<button type="submit" class="button form_submit" data-submit>
+						Send project brief →
+					</button>
+				</form>
+
+				<div class="form_message is-success" role="status" aria-live="polite" hidden data-form-success>
+					Thank you! Your message has been received. I reply within a day.
+				</div>
+				<div class="form_message is-error" role="status" aria-live="polite" hidden data-form-error>
+					Something went wrong. Please try again, or email me at
+					<a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+				</div>
+			</div>
+		</SplitLayout>
+	</div>
+</section>
+
+<style>
+	/* ---------- Intro ---------- */
+	.form-intro_eyebrow {
+		margin-bottom: 1.5em;
+	}
+
+	.form-intro_title {
+		margin: 0 0 0.2em;
+	}
+
+	.form-intro_lead {
+		color: var(--color-mid-gray-2);
+	}
+
+	.form-intro_note {
+		margin-top: 32px;
+	}
+
+	/* ---------- Form ---------- */
+	.form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-sm);
+	}
+
+	.form_row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--gap-sm);
+	}
+
+	.form_field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-xs);
+	}
+
+	.form_label {
+		font-size: var(--p-sm-size);
+		color: var(--color-black);
+	}
+
+	.form_input {
+		width: 100%;
+		height: 52px;
+		padding: 8px 16px;
+		border: 1px solid var(--color-black);
+		border-radius: var(--radius);
+		background-color: var(--color-white);
+		color: var(--color-black);
+		font-size: 1rem;
+	}
+
+	.form_input::placeholder {
+		color: var(--color-mid-gray-2);
+	}
+
+	/* Custom arrow (two small gradients drawn in the text colour) so the
+	   select looks the same in every browser */
+	.form_select {
+		appearance: none;
+		padding-right: 44px;
+		background-image:
+			linear-gradient(45deg, transparent 50%, currentColor 50%),
+			linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-position:
+			calc(100% - 22px) 50%,
+			calc(100% - 17px) 50%;
+		background-size: 5px 5px;
+		background-repeat: no-repeat;
+		cursor: pointer;
+	}
+
+	.form_textarea {
+		height: 144px;
+		padding: 16px;
+		resize: vertical;
+	}
+
+	.form_submit {
+		width: 100%;
+		height: 56px;
+	}
+
+	.form_submit:disabled {
+		opacity: 0.7;
+		cursor: wait;
+	}
+
+	/* ---------- Result messages ---------- */
+	.form_message {
+		padding: 16px;
+	}
+
+	.form_message.is-success {
+		background-color: var(--color-lime);
+		color: var(--color-black);
+	}
+
+	.form_message.is-error {
+		margin-top: var(--gap-sm);
+		background-color: var(--color-error);
+		color: var(--color-white);
+	}
+
+	@media (max-width: 767px) {
+		.form_row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-hire-form]');
+	const submit = form?.querySelector<HTMLButtonElement>('[data-submit]');
+	const success = document.querySelector<HTMLElement>('[data-form-success]');
+	const error = document.querySelector<HTMLElement>('[data-form-error]');
+
+	if (form && submit && success && error) {
+		const submitText = submit.textContent?.trim() ?? '';
+
+		// The submit event only fires after the browser's own checks
+		// (required, email format) have passed.
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+
+			submit.disabled = true;
+			submit.textContent = 'Please wait...';
+			error.hidden = true;
+
+			try {
+				const body = new URLSearchParams(
+					new FormData(form) as unknown as Record<string, string>,
+				).toString();
+
+				const response = await fetch('/', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body,
+				});
+
+				if (!response.ok) throw new Error(`Form post failed: ${response.status}`);
+
+				form.hidden = true;
+				success.hidden = false;
+			} catch {
+				error.hidden = false;
+				submit.disabled = false;
+				submit.textContent = submitText;
+			}
+		});
+	}
+</script>

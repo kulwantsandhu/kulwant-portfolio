@@ -1,0 +1,5 @@
+# TODO: update the Sitemap URL when the real domain is set (same as `site` in astro.config.mjs).
+User-agent: *
+Allow: /
+
+Sitemap: https://kulwant-portfolio.netlify.app/sitemap-index.xml
